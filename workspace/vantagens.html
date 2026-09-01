@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que a Paróquia Ganha</title>
+<meta name="description" content="Os ganhos concretos do Google Workspace para a Paróquia Santa Teresinha do Cruzeiro Novo: memória preservada, endereço próprio, documentos protegidos, agenda unificada e US$ 10 mil por mês em anúncios — por R$ 40 ao ano.">
+<meta name="theme-color" content="#07172F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Que a Paróquia Ganha">
+<meta property="og:description" content="Tudo o que a paróquia recebe com o Google Workspace — e o único custo: R$ 40 por ano.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+/* ==========================================================
+   PARÓQUIA SANTA TERESINHA — OS GANHOS
+   Mesmo sistema de design da proposta.
+   ========================================================== */
+:root{
+  --azul:#1B4B8F; --azul-esc:#12365F; --azul-noite:#07172F; --azul-fundo:#050F21;
+  --azul-claro:#8FBEE0; --azul-vidro:#BEDEF5;
+  --verde:#1F7A6B; --verde-claro:#8FCFC0;
+  --brique:#A6473C;
+  --branco:#FFFFFF; --papel:#F6F7F5;
+  --fio:#D3D5D1; --fio-forte:#B4B7B3; --fio-inv:rgba(190,222,245,.2);
+  --tinta:#14171A; --tinta-2:#3B424A; --tinta-3:#6A7178;
+  --gut:clamp(20px,5vw,48px); --maxw:1200px; --nav-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.62 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--azul);color:#fff}
+img,svg,canvas{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"wdth" 112}
+h1{font-size:clamp(2.05rem,1.05rem + 4.7vw,5.2rem);line-height:.97;letter-spacing:-.036em;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.8rem,1.05rem + 2.6vw,3rem);line-height:1.02;letter-spacing:-.028em;font-weight:700}
+h3{font-size:1.125rem;line-height:1.26;letter-spacing:-.01em;font-weight:600;font-variation-settings:"wdth" 106}
+h4{font-size:.9375rem;font-weight:600}
+p{margin:0}
+strong{font-weight:600}
+a{color:inherit}
+.rotulo{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-3)}
+.lead{font-size:clamp(1.06rem,.97rem + .48vw,1.35rem);line-height:1.5;color:var(--tinta-2)}
+
+.env{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.faixa{padding-block:clamp(60px,8vw,116px)}
+.faixa + .faixa{border-top:1px solid var(--fio)}
+.cabeca{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(34px,4vw,56px)}
+.cabeca .lead{max-width:58ch}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--azul);color:#fff;padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.heroi :focus-visible,.escuro :focus-visible{outline-color:var(--azul-vidro)}
+
+/* --- navegação ---------------------------------------------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);background:rgba(246,247,245,.93);border-bottom:1px solid var(--fio);transition:background .3s,border-color .3s}
+@supports (backdrop-filter:blur(8px)){.nav{backdrop-filter:blur(12px)}}
+.nav.no-topo{background:rgba(7,23,47,.55);border-bottom-color:rgba(190,222,245,.14)}
+.nav.no-topo .marca,.nav.no-topo .nav-links a{color:rgba(233,242,250,.86)}
+.nav.no-topo .marca svg{color:var(--azul-claro)}
+.nav.no-topo .nav-links a[aria-current=page]{color:#fff;border-color:rgba(190,222,245,.5)}
+.nav-int{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);flex:none;transition:color .3s}
+.marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
+.marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
+.nav-links{display:none;gap:4px}
+@media (min-width:940px){.nav-links{display:flex}}
+.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 12px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{border-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--azul-claro);transform:scaleX(0);transform-origin:0 50%}
+.hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
+.nav.no-topo .hamb{color:rgba(233,242,250,.9)}
+@media (min-width:940px){.hamb{display:none}}
+.hamb svg{width:22px;height:22px;stroke-width:1.6}
+.gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
+.gaveta[data-aberta]{display:block}
+.gaveta-int{padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.bloco{border:1px solid var(--fio)}
+.bloco-tit{display:flex;align-items:center;gap:9px;padding:11px 16px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--fio)}
+.bloco-tit svg{width:13px;height:13px;flex:none;stroke-width:2}
+.bloco a{display:flex;align-items:center;gap:11px;padding:15px 16px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.35;border-bottom:1px solid var(--fio)}
+.bloco a:last-child{border-bottom:0}
+.bloco a svg{width:14px;height:14px;flex:none;stroke-width:2}
+.bloco-aqui{background:var(--branco)}
+.bloco-aqui .bloco-tit{background:var(--papel);color:var(--tinta-3)}
+.bloco-aqui .bloco-tit svg,.bloco-aqui a svg{color:var(--tinta-3)}
+.bloco-aqui a{color:var(--tinta-2)}
+.bloco-aqui a:active{background:var(--papel)}
+.bloco-fora{background:var(--azul-noite);border-color:var(--azul-noite)}
+.bloco-fora .bloco-tit{background:rgba(190,222,245,.09);color:var(--azul-claro);border-bottom-color:rgba(190,222,245,.2)}
+.bloco-fora .bloco-tit svg{color:var(--verde-claro)}
+.bloco-fora a{color:#fff;border-bottom-color:rgba(190,222,245,.16)}
+.bloco-fora a svg{color:var(--verde-claro)}
+.bloco-fora a:active{background:rgba(190,222,245,.08)}
+.bloco-fora a[aria-current=page]{color:rgba(190,222,245,.45)}
+.bloco-fora a[aria-current=page] svg{color:rgba(190,222,245,.35)}
+.nav-links a.externo{border-color:var(--fio-forte)}
+.nav.no-topo .nav-links a.externo{border-color:rgba(190,222,245,.4);color:#fff}
+
+/* --- herói ---------------------------------------------------- */
+.heroi{position:relative;overflow:hidden;isolation:isolate;background:var(--azul-fundo);color:#fff;min-height:min(94svh,860px);display:flex;align-items:center;padding-top:calc(var(--nav-h) + 40px);padding-bottom:56px}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(70% 60% at 72% 46%,rgba(27,75,143,.55),transparent 66%),
+  radial-gradient(50% 45% at 78% 62%,rgba(31,122,107,.4),transparent 70%),
+  radial-gradient(90% 70% at 4% 96%,rgba(18,54,95,.6),transparent 72%)}
+.heroi::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-2;background:linear-gradient(to top,var(--azul-fundo),transparent);pointer-events:none}
+#coluna{position:absolute;z-index:-3;pointer-events:none;right:-4%;top:50%;transform:translateY(-50%);width:min(760px,80vw);aspect-ratio:1/1.08}
+@media (max-width:899px){#coluna{right:-30%;top:44%;opacity:.55}}
+.heroi-txt{position:relative;z-index:1}
+.heroi h1{color:#fff;max-width:min(100%,13ch);text-shadow:0 2px 40px rgba(5,15,33,.6)}
+.heroi h1 .brilho{background:linear-gradient(96deg,#fff 10%,var(--azul-vidro) 55%,var(--verde-claro) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi .lead{color:rgba(226,238,248,.82);max-width:48ch;margin-top:24px}
+.selo{display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;padding:8px 14px;border:1px solid rgba(190,222,245,.28);background:rgba(143,190,224,.1);color:var(--azul-vidro);max-width:100%}
+.selo span{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;min-width:0}
+.selo svg{width:13px;height:13px;flex:none;stroke-width:2}
+@media (max-width:520px){
+  .selo{align-items:flex-start;padding:9px 12px}
+  .selo svg{margin-top:2px}
+  .selo span{font-size:.625rem;letter-spacing:.05em}
+}
+.heroi-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;padding:15px 24px;border:1px solid transparent;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:1.7}
+.btn-cheio{background:var(--azul-vidro);color:var(--azul-noite)}
+.btn-cheio:hover{background:#fff;transform:translateY(-1px)}
+.btn-fio{border-color:rgba(190,222,245,.35);color:var(--azul-vidro)}
+.btn-fio:hover{border-color:var(--azul-vidro);background:rgba(143,190,224,.12)}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--azul);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+/* --- placar de números ---------------------------------------- */
+.placar{background:var(--azul-noite);color:#fff;position:relative;overflow:hidden}
+.placar::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,rgba(27,75,143,.4),transparent 68%)}
+.placar .env{position:relative}
+.placar-grade{display:grid;gap:1px;background:rgba(190,222,245,.18);border:1px solid rgba(190,222,245,.18)}
+@media (min-width:600px){.placar-grade{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.placar-grade{grid-template-columns:repeat(4,1fr)}}
+.placar-item{background:var(--azul-noite);padding:clamp(24px,2.8vw,34px)}
+.placar-item .rot{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro);line-height:1.5}
+.placar-item .num{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin-top:16px;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.038em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.placar-item .num .p{font-size:clamp(.9rem,.8rem + .4vw,1.2rem);font-weight:600;opacity:.6}
+.placar-item .num .g{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem)}
+.placar-item .obs{display:block;margin-top:12px;font-size:.8125rem;color:rgba(226,238,248,.58);line-height:1.5}
+.placar-item.verde .num{color:var(--verde-claro)}
+
+/* --- ganhos ---------------------------------------------------- */
+.ganhos{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+.ganhos > *,.cenas > *,.cena-corpo > *,.usos > *,.posse > *,.placar-grade > *{min-width:0}
+@media (min-width:680px){.ganhos{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.ganhos{grid-template-columns:repeat(3,1fr)}}
+.ganho{background:var(--branco);padding:clamp(26px,2.9vw,34px);display:flex;flex-direction:column;gap:12px;transition:background .25s}
+.ganho:hover{background:#fbfcfe}
+.ganho .icone{width:34px;height:34px;color:var(--azul);flex:none;stroke-width:1.3;margin-bottom:6px}
+.ganho p{font-size:.9375rem;color:var(--tinta-2)}
+.ganho .concreto{margin-top:4px;padding-top:14px;border-top:1px solid var(--fio);font-size:.875rem;color:var(--verde);line-height:1.5}
+
+/* --- cenas: um dia na secretaria ------------------------------- */
+.cenas{display:flex;flex-direction:column;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+.cena{background:var(--branco)}
+.cena-titulo{display:flex;gap:16px;align-items:baseline;padding:clamp(22px,2.4vw,28px) clamp(22px,2.6vw,32px) 0}
+.cena-titulo .n{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--azul);flex:none}
+.cena-corpo{display:grid;gap:1px;background:var(--fio);margin-top:clamp(18px,2vw,24px)}
+@media (min-width:760px){.cena-corpo{grid-template-columns:1fr 1fr}}
+.lado{background:var(--branco);padding:clamp(22px,2.6vw,30px)}
+.lado .marca-lado{display:flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.lado svg{width:15px;height:15px;flex:none;stroke-width:2}
+.lado p{font-size:.9375rem;line-height:1.6}
+.lado.hoje{background:#FCF8F7}
+.lado.hoje .marca-lado{color:var(--brique)}
+.lado.hoje p{color:var(--tinta-2)}
+.lado.depois{background:rgba(31,122,107,.05)}
+.lado.depois .marca-lado{color:var(--verde)}
+.lado.depois p{color:var(--tinta)}
+
+/* --- destaque Ad Grants ---------------------------------------- */
+.escuro{background:var(--azul-noite);color:#fff;position:relative;overflow:hidden}
+.escuro::before{content:"";position:absolute;inset:0;background:radial-gradient(66% 70% at 78% 20%,rgba(31,122,107,.3),transparent 64%)}
+.escuro .env{position:relative}
+.escuro h2{color:#fff}
+.escuro .rotulo{color:var(--azul-claro)}
+.escuro .lead{color:rgba(233,242,250,.76)}
+.grande-num{margin-top:clamp(28px,3vw,40px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.grande-num .m{font-size:clamp(1.2rem,1rem + .8vw,1.8rem);font-weight:600;opacity:.62}
+.grande-num .g{font-size:clamp(3.2rem,1.8rem + 6vw,6.4rem)}
+.grande-num .p{font-size:clamp(.95rem,.85rem + .4vw,1.2rem);font-weight:500;opacity:.6;letter-spacing:0;font-family:"IBM Plex Mono",monospace}
+.sub-num{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--verde-claro)}
+.usos{display:grid;gap:1px;background:rgba(190,222,245,.18);border:1px solid rgba(190,222,245,.18);margin-top:clamp(30px,3.4vw,44px)}
+@media (min-width:640px){.usos{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.usos{grid-template-columns:repeat(4,1fr)}}
+.uso{background:var(--azul-noite);padding:22px}
+.uso .q{display:block;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--azul-vidro);line-height:1.45}
+.uso p{margin-top:10px;font-size:.8125rem;color:rgba(226,238,248,.6);line-height:1.5}
+
+/* --- posse ------------------------------------------------------ */
+.posse{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:760px){.posse{grid-template-columns:repeat(2,1fr)}}
+.posse li{background:var(--branco);padding:19px 22px;display:flex;gap:14px;align-items:flex-start;font-size:.9375rem;color:var(--tinta-2);line-height:1.55}
+.posse svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--verde);stroke-width:2.1}
+
+/* --- fecho ------------------------------------------------------ */
+.fecho-custo{background:linear-gradient(150deg,var(--azul),var(--azul-esc));color:#fff;padding:clamp(30px,3.6vw,48px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;margin-top:clamp(34px,4vw,52px)}
+.fecho-custo .esq h3{font-size:clamp(1.3rem,1.05rem + 1vw,1.9rem);color:#fff;letter-spacing:-.026em;font-weight:700}
+.fecho-custo .esq p{margin-top:10px;color:rgba(233,242,250,.78);font-size:.9375rem;max-width:44ch}
+.fecho-custo .dir{text-align:right}
+.fecho-custo .dir .g{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem);letter-spacing:-.038em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.fecho-custo .dir .m{display:block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--verde-claro)}
+@media (max-width:639px){.fecho-custo .dir{text-align:left}}
+.acoes-fim{margin-top:clamp(32px,4vw,44px);display:flex;flex-wrap:wrap;gap:14px}
+
+.rodape{background:var(--tinta);color:rgba(255,255,255,.6);padding-block:32px;font-size:.8125rem}
+.rodape-int{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.rodape a{color:rgba(190,222,245,.85)}
+
+.js .rev{opacity:0;transform:translateY(22px)}
+.js .rev.vis{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,.7,.2,1),transform .8s cubic-bezier(.16,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}}
+
+@media print{
+  @page{margin:15mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;overflow:visible}
+  .nav,.gaveta,.heroi-acoes,.acoes-fim,#coluna,.pular{display:none !important}
+  .js .rev,.rev{opacity:1 !important;transform:none !important}
+  .heroi{background:#fff !important;color:#000;min-height:0;display:block;padding:0 0 12mm;border-bottom:1.5pt solid #000}
+  .heroi::before,.heroi::after,.placar::before,.escuro::before{display:none}
+  .heroi h1,.escuro h2{color:#000}
+  .heroi h1 .brilho{color:#000;-webkit-text-fill-color:#000;background:none}
+  .heroi .lead,.escuro .lead{color:#333}
+  .selo{border-color:#000;background:none;color:#000}
+  .placar,.escuro,.placar-item,.uso,.fecho-custo{background:#fff !important;color:#000 !important;border:.5pt solid #999}
+  .placar-grade,.usos{background:none;border:0;gap:3mm}
+  .placar-item .rot,.placar-item .num,.placar-item .obs,.placar-item.verde .num{color:#000 !important}
+  .escuro .rotulo,.grande-num,.sub-num,.uso .q,.uso p{color:#000 !important}
+  .fecho-custo .esq h3,.fecho-custo .esq p,.fecho-custo .dir .g,.fecho-custo .dir .m{color:#000 !important}
+  .faixa{padding-block:9mm;break-inside:avoid}
+  .ganho,.cena,.posse li,.placar-item,.uso{break-inside:avoid}
+  .ganhos,.cenas,.posse,.cena-corpo{background:none;gap:0;border:0}
+  .ganho,.posse li,.lado{border:.5pt solid #ccc}
+  h2,h3{break-after:avoid}
+  .rodape{background:#fff;color:#000;border-top:1pt solid #000}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<a class="pular" href="#ganhos">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path d="M4 22V10a8 8 0 0 1 16 0v12"/><path d="M12 2v20M4 22h16M4 14h16"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="m12 2.8 7.5 2.9v5.7c0 4.5-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.3-7.5-9.8V5.7Z"/><path d="m8.8 12 2.3 2.3 4.3-4.4"/></symbol>
+  <symbol id="i-selo" viewBox="0 0 24 24"><path d="m12 2.6 2.3 1.9 3-.3 1 2.8 2.6 1.5-.7 2.9.7 2.9-2.6 1.5-1 2.8-3-.3-2.3 1.9-2.3-1.9-3 .3-1-2.8L3.1 14.3l.7-2.9-.7-2.9L5.7 7l1-2.8 3 .3Z"/><path d="m9.2 12 2 2 3.6-3.8"/></symbol>
+  <symbol id="i-cofre" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="1"/><path d="M8 10V7.4a4 4 0 0 1 8 0V10M12 14v2.6"/></symbol>
+  <symbol id="i-agenda-ok" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M9 15.2l2.1 2.1 4-4.1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.6 5.2-3.1v9l-5.2-3.1"/></symbol>
+  <symbol id="i-alcance" viewBox="0 0 24 24"><path d="M4 10v4a1.6 1.6 0 0 0 1.6 1.6h1.6l1.3 4.5a1 1 0 0 0 1 .7h.6a1 1 0 0 0 1-1.2l-1-4h1.1l7.2 3.3a.9.9 0 0 0 1.3-.8V5.9a.9.9 0 0 0-1.3-.8L12.2 8.4H5.6A1.6 1.6 0 0 0 4 10Z"/></symbol>
+  <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M6.6 19.5a4.1 4.1 0 0 1-.5-8.17 6 6 0 0 1 11.63 1.4A3.7 3.7 0 0 1 17.4 19.5Z"/><path d="M12 16.5v-6m0 0-2.4 2.4M12 10.5l2.4 2.4"/></symbol>
+  <symbol id="i-ferramenta" viewBox="0 0 24 24"><path d="M14.5 6.2a3.9 3.9 0 0 1 5.2 4.6l-8.4 8.4a2.4 2.4 0 0 1-3.4-3.4l7-7"/><path d="M6.5 4.2 4.2 6.5l2.6 2.6 2.3-2.3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 6.9"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9.5V3.5h10v6M7 18H5.2A1.2 1.2 0 0 1 4 16.8v-5.1A1.2 1.2 0 0 1 5.2 10.5h13.6a1.2 1.2 0 0 1 1.2 1.2v5.1a1.2 1.2 0 0 1-1.2 1.2H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></symbol>
+  <symbol id="i-verificado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</defs></svg>
+
+<nav class="nav no-topo" id="nav">
+  <div class="env nav-int">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arco"/></svg>
+      <b>Integração Digital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Proposta</a>
+      <a href="vantagens.html" aria-current="page">Os ganhos</a>
+      <a href="cadastro.html">Cadastro</a>
+      <a href="configuracao.html">Configuração</a>
+    </div>
+    <button class="hamb" id="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu" id="icone-menu"/></svg>
+    </button>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</nav>
+<div class="gaveta" id="gaveta">
+  <div class="env gaveta-int">
+    <nav class="bloco bloco-aqui" aria-label="Seções desta página">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+        Nesta página
+      </p>
+      <a href="#ganhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Os nove ganhos</a>
+      <a href="#dia-a-dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>No dia a dia</a>
+      <a href="#ad-grants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Bolsa de anúncios</a>
+      <a href="#posse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O que fica da paróquia</a>
+    </nav>
+    <nav class="bloco bloco-fora" aria-label="Outras páginas do projeto">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        Ir para outra página
+      </p>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>01 · Proposta</a>
+      <a href="vantagens.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os ganhos (você está aqui)</a>
+      <a href="cadastro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>02 · Guia de cadastro</a>
+      <a href="configuracao.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>03 · Guia de configuração</a>
+    </nav>
+  </div>
+</div>
+
+<header class="heroi" id="topo">
+  <canvas id="coluna" aria-hidden="true"></canvas>
+  <div class="env heroi-txt">
+    <p class="selo rev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-verificado"/></svg>
+      <span>Paróquia Santa Teresinha do Cruzeiro Novo</span>
+    </p>
+    <h1 class="rev" style="--d:80ms">Tudo o que a paróquia <span class="brilho">ganha</span>.</h1>
+    <p class="lead rev" style="--d:180ms">
+      Nove ganhos concretos, o que muda no dia a dia da secretaria, e uma bolsa de anúncios de
+      US$ 10 mil por mês. Tudo doado pelo Google — a paróquia paga apenas o domínio,
+      R$ 40 por ano.
+    </p>
+    <div class="heroi-acoes rev" style="--d:300ms">
+      <a class="btn btn-cheio" href="#ganhos">
+        Ver os ganhos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+      </a>
+      <a class="btn btn-fio" href="index.html">Ler a proposta completa</a>
+    </div>
+  </div>
+</header>
+
+<!-- placar -------------------------------------------------------- -->
+<section class="faixa placar" aria-label="Resumo em números">
+  <div class="env">
+    <div class="placar-grade rev">
+      <div class="placar-item verde">
+        <span class="rot">Licença do sistema</span>
+        <p class="num"><span class="p">R$</span><span class="g" data-conta="0">0</span></p>
+        <span class="obs">Doada pelo Google. Sem mensalidade, sem cobrança por usuário.</span>
+      </div>
+      <div class="placar-item">
+        <span class="rot">Bolsa de anúncios</span>
+        <p class="num"><span class="p">US$</span><span class="g" data-conta="10000">10.000</span><span class="p">/mês</span></p>
+        <span class="obs">Crédito para aparecer na busca do Google, renovado todo mês.</span>
+      </div>
+      <div class="placar-item">
+        <span class="rot">Custo para a paróquia</span>
+        <p class="num"><span class="p">R$</span><span class="g" data-conta="40">40</span><span class="p">/ano</span></p>
+        <span class="obs">Só o registro do domínio. Equivale a R$ 3,33 por mês.</span>
+      </div>
+      <div class="placar-item verde">
+        <span class="rot">Posse dos dados</span>
+        <p class="num"><span class="g" data-conta="100">100</span><span class="p">%</span></p>
+        <span class="obs">E-mails, arquivos e contas ficam no nome da paróquia.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ganhos -------------------------------------------------------- -->
+<section class="faixa" id="ganhos">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Os ganhos</p>
+      <h2>Nove coisas que a paróquia passa a ter</h2>
+      <p class="lead">Cada uma resolve um problema que já existe hoje na secretaria — e nenhuma
+      delas depende de comprar equipamento ou contratar alguém.</p>
+    </div>
+
+    <div class="ganhos">
+      <article class="ganho rev">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-escudo"/></svg>
+        <h3>A memória da paróquia deixa de se perder</h3>
+        <p>Atas, escalas, fotos e artes ficam em pastas que pertencem à igreja. Quando um
+        coordenador sai, os arquivos continuam onde estão.</p>
+        <p class="concreto">Hoje isso vive no notebook de quem fez.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:70ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-selo"/></svg>
+        <h3>Um endereço que é da igreja</h3>
+        <p>Falar com cartório, diocese, prefeitura e fornecedores por um e-mail com o nome da
+        paróquia, e não por um endereço pessoal improvisado.</p>
+        <p class="concreto">secretaria@santateresinhacruzeiro.org.br</p>
+      </article>
+
+      <article class="ganho rev" style="--d:140ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cofre"/></svg>
+        <h3>Documentos sensíveis com chave</h3>
+        <p>Dízimo, atas do conselho e prestação de contas em pastas restritas, que só o pároco e
+        quem ele autorizar conseguem abrir.</p>
+        <p class="concreto">Quem entrou e quando fica registrado.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:210ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda-ok"/></svg>
+        <h3>Uma agenda só para os espaços</h3>
+        <p>Salão, igreja e salas de catequese viram itens reserváveis. O sistema recusa sozinho
+        quando o horário já está ocupado.</p>
+        <p class="concreto">Acaba a dupla marcação do salão.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:280ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-video"/></svg>
+        <h3>Reuniões online sem cronômetro</h3>
+        <p>As equipes de pastoral se reúnem pelo Meet sem o corte aos 40 minutos, com gravação
+        para quem não pôde participar.</p>
+        <p class="concreto">Útil para conselho e formação de catequistas.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:350ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-alcance"/></svg>
+        <h3>Aparecer para quem procura uma igreja</h3>
+        <p>A bolsa do Google Ad Grants coloca a paróquia na primeira página de quem busca missa,
+        batizado ou catequese na região.</p>
+        <p class="concreto">US$ 10 mil por mês em anúncios.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:420ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-nuvem"/></svg>
+        <h3>Trabalhar de qualquer lugar</h3>
+        <p>A secretária acessa a agenda e os documentos do computador da paróquia, de casa ou do
+        celular — sempre a versão mais recente.</p>
+        <p class="concreto">Nada de pendrive e “versão final 3”.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:490ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ferramenta"/></svg>
+        <h3>Zero manutenção e zero equipamento</h3>
+        <p>Não há servidor para comprar, nem programa para instalar, nem técnico para chamar.
+        O Google mantém a estrutura.</p>
+        <p class="concreto">Se o computador da secretaria quebrar, nada se perde.</p>
+      </article>
+
+      <article class="ganho rev" style="--d:560ms">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-verificado"/></svg>
+        <h3>Continuidade entre párocos</h3>
+        <p>Quando houver transferência, o próximo pároco recebe a estrutura inteira funcionando,
+        com o histórico da comunidade preservado.</p>
+        <p class="concreto">O sistema é da paróquia, não de uma gestão.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- cenas --------------------------------------------------------- -->
+<section class="faixa" id="dia-a-dia">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">No dia a dia</p>
+      <h2>Três situações que já aconteceram</h2>
+      <p class="lead">A diferença fica clara quando se olha para o que a secretaria vive hoje —
+      e para o que passaria a viver.</p>
+    </div>
+
+    <div class="cenas">
+      <article class="cena rev">
+        <div class="cena-titulo">
+          <span class="n">01</span>
+          <h3>A coordenadora da catequese se muda de cidade</h3>
+        </div>
+        <div class="cena-corpo">
+          <div class="lado hoje">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-x"/></svg>
+              Hoje
+            </p>
+            <p>Some com ela a lista de catequistas, o contato das famílias, as fotos das turmas e
+            o material dos encontros. Estava tudo no Gmail e no computador dela. A nova
+            coordenação recomeça do zero, e alguém precisa reconstruir a lista ligando de um em um.</p>
+          </div>
+          <div class="lado depois">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+              Com o Workspace
+            </p>
+            <p>A secretaria remove o acesso dela e adiciona a nova coordenadora. Tudo o que
+            existia continua na pasta da Catequese, intacto. A transição leva cinco minutos e
+            nada precisa ser reconstruído.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena rev" style="--d:100ms">
+        <div class="cena-titulo">
+          <span class="n">02</span>
+          <h3>Chega um pedido de documento do cartório</h3>
+        </div>
+        <div class="cena-corpo">
+          <div class="lado hoje">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-x"/></svg>
+              Hoje
+            </p>
+            <p>A resposta sai de um endereço como <em>paroquiass_123@gmail.com</em>. Do outro
+            lado, alguém precisa confirmar por telefone se aquilo é mesmo da paróquia — e o
+            documento pode cair na caixa de spam pelo caminho.</p>
+          </div>
+          <div class="lado depois">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+              Com o Workspace
+            </p>
+            <p>A resposta sai de <em>secretaria@santateresinhacruzeiro.org.br</em>, com
+            assinatura padronizada e autenticação configurada. Não há dúvida sobre a origem, e a
+            mensagem chega na caixa de entrada.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena rev" style="--d:200ms">
+        <div class="cena-titulo">
+          <span class="n">03</span>
+          <h3>Duas pastorais marcaram o salão no mesmo sábado</h3>
+        </div>
+        <div class="cena-corpo">
+          <div class="lado hoje">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-x"/></svg>
+              Hoje
+            </p>
+            <p>Uma pediu por WhatsApp, a outra falou pessoalmente depois da missa. Ninguém
+            anotou no mesmo lugar. As duas chegam no sábado com as cadeiras já montadas e alguém
+            precisa ceder na hora.</p>
+          </div>
+          <div class="lado depois">
+            <p class="marca-lado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+              Com o Workspace
+            </p>
+            <p>O salão é um recurso na agenda. A segunda reserva é recusada automaticamente, no
+            momento do pedido, e quem pediu já enxerga qual horário está livre. O conflito não
+            chega a existir.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Ad Grants ----------------------------------------------------- -->
+<section class="faixa escuro" id="ad-grants">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">O bônus que poucos conhecem</p>
+      <h2>Uma bolsa de anúncios para a evangelização</h2>
+      <p class="lead">Além do sistema, instituições aprovadas recebem crédito mensal para
+      aparecer no Google. É alcance para quem já está procurando uma igreja — e não sabe que a
+      nossa está a poucas quadras.</p>
+    </div>
+
+    <div class="rev">
+      <p class="grande-num">
+        <span class="m">US$</span>
+        <span class="g" data-conta="10000">10.000</span>
+        <span class="p">por mês</span>
+      </p>
+      <p class="sub-num">cerca de R$ 54 mil mensais em anúncios · custo para a paróquia: R$ 0</p>
+    </div>
+
+    <div class="usos rev" style="--d:120ms">
+      <div class="uso">
+        <span class="q">“igreja católica perto de mim”</span>
+        <p>Quem acabou de se mudar para o Cruzeiro e ainda não tem paróquia.</p>
+      </div>
+      <div class="uso">
+        <span class="q">“como batizar meu filho”</span>
+        <p>A família no momento exato em que procura — e vai direto à secretaria.</p>
+      </div>
+      <div class="uso">
+        <span class="q">“inscrição catequese”</span>
+        <p>Divulgação do período de inscrições além do mural e do aviso na missa.</p>
+      </div>
+      <div class="uso">
+        <span class="q">“festa do padroeiro brasília”</span>
+        <p>Público de fora da comunidade para a quermesse e as festas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- posse --------------------------------------------------------- -->
+<section class="faixa" id="posse">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Ao final</p>
+      <h2>O que passa a ser patrimônio da paróquia</h2>
+      <p class="lead">Nada disso fica em nome de um voluntário, de um coordenador ou de uma
+      gestão. Tudo é registrado no CNPJ da igreja.</p>
+    </div>
+
+    <ul class="posse rev">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>O domínio <strong>santateresinhacruzeiro.org.br</strong>, registrado no CNPJ da paróquia.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>Todas as contas de e-mail institucionais, com o histórico completo.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>O painel de administração, sob controle do pároco.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>As pastas de Secretaria, Conselho, Dízimo, Catequese, Comunicação e Arquivo.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>A agenda dos espaços e o calendário litúrgico da comunidade.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ok"/></svg>
+        <span>Um procedimento escrito de troca de coordenação, para usar sempre.</span>
+      </li>
+    </ul>
+
+    <div class="fecho-custo rev">
+      <div class="esq">
+        <h3>E o custo de tudo isso?</h3>
+        <p>Apenas o registro do domínio, pago uma vez ao Registro.br. A execução técnica —
+        cadastro, configuração e treinamento — é voluntária.</p>
+      </div>
+      <div class="dir">
+        <span class="g">R$ 40,00</span>
+        <span class="m">por ano · R$ 3,33 por mês</span>
+      </div>
+    </div>
+
+    <div class="acoes-fim rev">
+      <a class="btn btn-tinta" href="index.html">
+        Ler a proposta completa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a>
+      <button class="btn btn-tinta" type="button" onclick="window.print()" style="background:var(--branco);color:var(--tinta);border-color:var(--fio-forte)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-impressora"/></svg>
+        Imprimir esta página
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <p>Os ganhos do projeto · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <p><a href="index.html">Proposta</a> · <a href="cadastro.html">Cadastro</a> · <a href="configuracao.html">Configuração</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* --- revelação ao rolar ------------------------------------- */
+  var alvos = document.querySelectorAll(".rev");
+  if (semMovimento.matches || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < alvos.length; i++) alvos[i].classList.add("vis");
+  } else {
+    var obs = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("vis"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    for (var j = 0; j < alvos.length; j++) obs.observe(alvos[j]);
+  }
+
+  /* --- contagem dos números ----------------------------------- */
+  var cifras = document.querySelectorAll("[data-conta]");
+  function formatar(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function contar(el){
+    var destino = parseInt(el.getAttribute("data-conta"), 10);
+    if (semMovimento.matches || destino === 0) { el.textContent = formatar(destino); return; }
+    var t0 = null, dur = 1400;
+    function quadro(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      el.textContent = formatar(Math.round(destino * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  }
+  if ("IntersectionObserver" in window) {
+    var obsN = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { contar(e.target); o.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    for (var c = 0; c < cifras.length; c++) obsN.observe(cifras[c]);
+  }
+
+  /* --- menu do celular ---------------------------------------- */
+  var btn = document.getElementById("btn-menu");
+  var gaveta = document.getElementById("gaveta");
+  var iconeMenu = document.getElementById("icone-menu");
+  function fecharMenu(){
+    gaveta.removeAttribute("data-aberta");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.setAttribute("href", "#i-menu");
+  }
+  btn.addEventListener("click", function(){
+    if (gaveta.hasAttribute("data-aberta")) { fecharMenu(); return; }
+    gaveta.setAttribute("data-aberta", "");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Fechar menu");
+    iconeMenu.setAttribute("href", "#i-fechar");
+  });
+  gaveta.addEventListener("click", function(e){ if (e.target.tagName === "A") fecharMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecharMenu(); });
+
+  /* --- barra de progresso e nav sobre o herói ------------------ */
+  var barra = document.getElementById("progresso");
+  var nav = document.getElementById("nav");
+  var heroi = document.getElementById("topo");
+  function aoRolar(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    barra.style.transform = "scaleX(" + (max > 0 ? d.scrollTop / max : 0) + ")";
+    nav.classList.toggle("no-topo", d.scrollTop < heroi.offsetHeight - 90);
+  }
+  document.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* --- as 16 colunas da Catedral de Brasília ------------------- */
+  var cv = document.getElementById("coluna");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (ctx) {
+    var COLUNAS = 16, TORCAO = 2.15, TAU = Math.PI * 2;
+    var larg = 0, alt = 0, fase = 0, montagem = 0, rodando = false, visivel = true;
+
+    function medir(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = cv.clientWidth; alt = cv.clientHeight;
+      if (!larg || !alt) return;
+      cv.width = Math.round(larg * dpr);
+      cv.height = Math.round(alt * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar(p, f){
+      if (!larg || !alt) return;
+      ctx.clearRect(0, 0, larg, alt);
+      var cx = larg / 2, cy = alt / 2;
+      var r = Math.min(larg, alt) * 0.35;
+      var h = alt * 0.72, ky = 0.24;
+      var torcao = TORCAO * p;
+
+      var luz = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.1);
+      luz.addColorStop(0, "rgba(58,132,201," + (0.30 * p) + ")");
+      luz.addColorStop(0.45, "rgba(31,122,107," + (0.16 * p) + ")");
+      luz.addColorStop(1, "rgba(5,15,33,0)");
+      ctx.fillStyle = luz;
+      ctx.fillRect(0, 0, larg, alt);
+
+      for (var sg = -1; sg <= 1; sg += 2) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + sg * h / 2, r, r * ky, 0, 0, TAU);
+        ctx.strokeStyle = "rgba(190,222,245," + (0.14 * p) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < COLUNAS; i++) {
+        var a = (i / COLUNAS) * TAU + f;
+        var b = a + torcao;
+        var x1 = cx + r * Math.cos(a), y1 = cy + h / 2 + r * ky * Math.sin(a);
+        var x2 = cx + r * Math.cos(b), y2 = cy - h / 2 + r * ky * Math.sin(b);
+        var frente = ((Math.sin(a) + Math.sin(b)) / 2 + 1) / 2;
+        var op = (0.10 + 0.55 * frente) * p;
+
+        var g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, "rgba(40,104,178," + op + ")");
+        g.addColorStop(0.5, "rgba(120,186,224," + op + ")");
+        g.addColorStop(1, "rgba(143,207,192," + (op * 0.85) + ")");
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5 + 7 * frente;
+        ctx.globalAlpha = 0.16;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 0.8 + 1.5 * frente;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function laco(){
+      if (!rodando) return;
+      if (montagem < 1) montagem = Math.min(montagem + 0.011, 1);
+      fase += 0.0011;
+      desenhar(1 - Math.pow(1 - montagem, 3), fase);
+      requestAnimationFrame(laco);
+    }
+    function tocar(){
+      if (rodando || semMovimento.matches || document.hidden || !visivel) return;
+      rodando = true;
+      requestAnimationFrame(laco);
+    }
+    function parar(){ rodando = false; }
+
+    medir();
+    if (semMovimento.matches) { montagem = 1; desenhar(1, 0); } else { tocar(); }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) parar(); else tocar();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entradas){
+        visivel = entradas[0].isIntersecting;
+        if (visivel) tocar(); else parar();
+      }, { threshold: 0 }).observe(cv);
+    }
+
+    var espera;
+    window.addEventListener("resize", function(){
+      clearTimeout(espera);
+      espera = setTimeout(function(){ medir(); if (!rodando) desenhar(1, fase); }, 150);
+    });
+  }
+})();
+</script>
+</body>
+</html>

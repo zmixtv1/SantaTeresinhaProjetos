@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuração do Workspace Paroquial</title>
+<meta name="description" content="Guia de configuração do Google Workspace da Paróquia Santa Teresinha do Cruzeiro Novo: DNS e e-mail, contas e grupos, drives compartilhados, agenda de salas, segurança, Ad Grants e rotina de troca de coordenação.">
+<meta name="theme-color" content="#07172F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Configuração do Workspace Paroquial">
+<meta property="og:description" content="DNS, contas, drives compartilhados, agenda de salas, segurança e Ad Grants — passo a passo.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+/* ==========================================================
+   PARÓQUIA SANTA TERESINHA — DOCUMENTO 03
+   Mesmo sistema de design da proposta.
+   ========================================================== */
+:root{
+  --azul:#1B4B8F; --azul-esc:#12365F; --azul-noite:#07172F; --azul-fundo:#050F21;
+  --azul-claro:#8FBEE0; --azul-vidro:#BEDEF5;
+  --verde:#1F7A6B; --verde-claro:#8FCFC0;
+  --ambar:#8A5B10; --ambar-fundo:#FBF3E2;
+  --alerta:#9A3B2E; --alerta-fundo:#FBEDEA;
+  --branco:#FFFFFF; --papel:#F6F7F5;
+  --fio:#D3D5D1; --fio-forte:#B4B7B3; --fio-inv:rgba(190,222,245,.2);
+  --tinta:#14171A; --tinta-2:#3B424A; --tinta-3:#6A7178;
+  --gut:clamp(20px,5vw,48px); --maxw:1200px; --nav-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.62 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--azul);color:#fff}
+img,svg,canvas{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"wdth" 112}
+h1{font-size:clamp(1.95rem,1.05rem + 4vw,4.2rem);line-height:1;letter-spacing:-.034em;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.45rem,1.1rem + 1.4vw,2.15rem);line-height:1.08;letter-spacing:-.026em;font-weight:700}
+h3{font-size:1.0625rem;line-height:1.3;letter-spacing:-.006em;font-weight:600;font-variation-settings:"wdth" 106}
+h4{font-size:.9375rem;font-weight:600;font-variation-settings:"wdth" 104}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--azul)}
+.rotulo{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-3)}
+.lead{font-size:clamp(1.04rem,.96rem + .4vw,1.24rem);line-height:1.52;color:var(--tinta-2)}
+.prosa p + p{margin-top:.9em}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.875em;background:var(--branco);border:1px solid var(--fio);padding:2px 6px;overflow-wrap:anywhere}
+.caminho{font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--tinta-3);display:block;margin-bottom:14px}
+.caminho b{color:var(--azul);font-weight:500}
+
+.env{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--azul);color:#fff;padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.capa :focus-visible{outline-color:var(--azul-vidro)}
+
+/* --- navegação ---------------------------------------------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);background:rgba(246,247,245,.93);border-bottom:1px solid var(--fio);transition:background .3s,border-color .3s}
+@supports (backdrop-filter:blur(8px)){.nav{backdrop-filter:blur(12px)}}
+.nav.no-topo{background:rgba(7,23,47,.55);border-bottom-color:rgba(190,222,245,.14)}
+.nav.no-topo .marca,.nav.no-topo .nav-links a{color:rgba(233,242,250,.86)}
+.nav.no-topo .marca svg{color:var(--azul-claro)}
+.nav.no-topo .nav-links a[aria-current=page]{color:#fff;border-color:rgba(190,222,245,.5)}
+.nav-int{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);flex:none;transition:color .3s}
+.marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
+.marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
+.nav-links{display:none;gap:4px}
+@media (min-width:940px){.nav-links{display:flex}}
+.hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
+.nav.no-topo .hamb{color:rgba(233,242,250,.9)}
+@media (min-width:940px){.hamb{display:none}}
+.hamb svg{width:22px;height:22px;stroke-width:1.6}
+.gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
+.gaveta[data-aberta]{display:block}
+.gaveta-int{padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.bloco{border:1px solid var(--fio)}
+.bloco-tit{display:flex;align-items:center;gap:9px;padding:11px 16px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--fio)}
+.bloco-tit svg{width:13px;height:13px;flex:none;stroke-width:2}
+.bloco a{display:flex;align-items:center;gap:11px;padding:14px 16px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.35;border-bottom:1px solid var(--fio)}
+.bloco a:last-child{border-bottom:0}
+.bloco a svg{width:14px;height:14px;flex:none;stroke-width:2}
+.bloco-aqui{background:var(--branco)}
+.bloco-aqui .bloco-tit{background:var(--papel);color:var(--tinta-3)}
+.bloco-aqui .bloco-tit svg,.bloco-aqui a svg{color:var(--tinta-3)}
+.bloco-aqui a{color:var(--tinta-2)}
+.bloco-aqui a:active{background:var(--papel)}
+.bloco-fora{background:var(--azul-noite);border-color:var(--azul-noite)}
+.bloco-fora .bloco-tit{background:rgba(190,222,245,.09);color:var(--azul-claro);border-bottom-color:rgba(190,222,245,.2)}
+.bloco-fora .bloco-tit svg{color:var(--verde-claro)}
+.bloco-fora a{color:#fff;border-bottom-color:rgba(190,222,245,.16)}
+.bloco-fora a svg{color:var(--verde-claro)}
+.bloco-fora a:active{background:rgba(190,222,245,.08)}
+.bloco-fora a[aria-current=page]{color:rgba(190,222,245,.45)}
+.bloco-fora a[aria-current=page] svg{color:rgba(190,222,245,.35)}
+.nav-links a.externo{border-color:var(--fio-forte)}
+.nav.no-topo .nav-links a.externo{border-color:rgba(190,222,245,.4);color:#fff}
+.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 12px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{border-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--verde-claro);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+
+/* --- capa ---------------------------------------------------- */
+.capa{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--azul-fundo);color:#fff;
+  min-height:min(62svh,620px);display:flex;align-items:center;
+  padding-top:calc(var(--nav-h) + clamp(40px,5vw,64px));
+  padding-bottom:clamp(40px,5vw,64px);
+}
+.capa::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(66% 62% at 74% 44%,rgba(27,75,143,.55),transparent 66%),
+  radial-gradient(48% 44% at 80% 64%,rgba(31,122,107,.38),transparent 70%),
+  radial-gradient(88% 70% at 2% 98%,rgba(18,54,95,.6),transparent 72%)}
+.capa::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-2;background:linear-gradient(to top,var(--azul-fundo),transparent);pointer-events:none}
+#coluna{position:absolute;z-index:-3;pointer-events:none;right:-3%;top:50%;transform:translateY(-50%);width:min(600px,66vw);aspect-ratio:1/1.05}
+@media (max-width:899px){#coluna{right:-30%;opacity:.5}}
+.capa .env{position:relative;z-index:1}
+.capa .rotulo{color:var(--azul-claro);line-height:1.5}
+@media (max-width:520px){.capa .rotulo{font-size:.625rem;letter-spacing:.08em}}
+.capa h1{color:#fff;margin-top:16px;max-width:min(100%,15ch);text-shadow:0 2px 40px rgba(5,15,33,.55)}
+.capa h1 .brilho{background:linear-gradient(96deg,#fff 10%,var(--azul-vidro) 55%,var(--verde-claro) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.capa .lead{color:rgba(226,238,248,.8);max-width:58ch;margin-top:20px}
+.meta{display:grid;gap:1px;margin:36px 0 0;padding:0;background:rgba(190,222,245,.2);border:1px solid rgba(190,222,245,.2)}
+@media (min-width:680px){.meta{grid-template-columns:repeat(3,1fr)}}
+.meta > div{background:rgba(7,23,47,.55);backdrop-filter:blur(6px);padding:20px 22px}
+.meta dt{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro)}
+.meta dd{margin:9px 0 0;font-family:Archivo,sans-serif;font-weight:700;font-size:1.16rem;color:#fff;letter-spacing:-.022em}
+
+/* --- corpo --------------------------------------------------- */
+.corpo{padding-block:clamp(44px,5.5vw,80px)}
+.corpo .env{display:grid;gap:clamp(32px,4vw,56px)}
+.corpo .env > *{min-width:0}
+.acoes > *,.docs > *,.etapa > *{min-width:0}
+@media (min-width:1000px){.corpo .env{grid-template-columns:250px 1fr;align-items:start}}
+.sumario{display:none}
+@media (min-width:1000px){.sumario{display:block;position:sticky;top:calc(var(--nav-h) + 28px)}}
+.sumario p.rotulo{padding-bottom:10px;border-bottom:1px solid var(--fio);margin-bottom:4px}
+.sumario ol{list-style:none;margin:0;padding:0}
+.sumario a{display:flex;gap:10px;padding:9px 0;text-decoration:none;color:var(--tinta-2);font-size:.875rem;line-height:1.35;border-bottom:1px solid var(--fio);transition:color .2s}
+.sumario a:hover{color:var(--azul)}
+.sumario a.ativo{color:var(--azul);font-weight:600}
+.sumario a .n{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;color:var(--tinta-3);padding-top:2px;flex:none}
+.sumario a.ativo .n{color:var(--azul)}
+.sumario a.feito .n::after{content:" ✓";color:var(--verde)}
+.contagem{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;color:var(--tinta-3);line-height:1.5}
+.conteudo{min-width:0;max-width:74ch}
+
+.etapa{border-top:1px solid var(--fio);padding-top:clamp(30px,3.2vw,44px);margin-top:clamp(30px,3.2vw,44px)}
+.etapa:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.etapa-topo{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.etapa-n{font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--azul);flex:none;font-variant-numeric:tabular-nums}
+.etapa .prosa{color:var(--tinta-2);margin-top:14px}
+.etapa h3{margin-top:30px;margin-bottom:10px}
+
+.acoes{list-style:none;margin:16px 0 0;padding:0;counter-reset:a}
+.acoes li{position:relative;padding:13px 0 13px 28px;border-bottom:1px solid var(--fio);color:var(--tinta-2);font-size:.9375rem;line-height:1.55}
+.acoes li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:17px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;color:var(--tinta-3)}
+.acoes li:last-child{border-bottom:0}
+
+.marcar{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 15px;border:1px solid var(--fio);background:var(--branco);cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--tinta-2);user-select:none;transition:background .2s,border-color .2s,color .2s}
+.marcar:hover{border-color:var(--fio-forte)}
+.marcar input{accent-color:var(--verde);width:15px;height:15px;margin:0;cursor:pointer}
+.marcar:has(input:checked){background:rgba(31,122,107,.09);border-color:rgba(31,122,107,.42);color:var(--verde)}
+
+.aviso{margin:22px 0 0;padding:20px 22px;border-left:3px solid var(--azul);background:var(--branco);border-block:1px solid var(--fio);border-right:1px solid var(--fio)}
+.aviso h4{margin-bottom:7px;color:var(--azul)}
+.aviso p{font-size:.9375rem;color:var(--tinta-2)}
+.aviso p + p{margin-top:.7em}
+.aviso.atencao{border-left-color:var(--ambar);background:var(--ambar-fundo);border-block-color:#EBDCBE;border-right-color:#EBDCBE}
+.aviso.atencao h4{color:var(--ambar)}
+.aviso.critico{border-left-color:var(--alerta);background:var(--alerta-fundo);border-block-color:#EFD4CE;border-right-color:#EFD4CE}
+.aviso.critico h4{color:var(--alerta)}
+.aviso.bom{border-left-color:var(--verde);background:rgba(31,122,107,.06);border-block-color:rgba(31,122,107,.2);border-right-color:rgba(31,122,107,.2)}
+.aviso.bom h4{color:var(--verde)}
+
+/* --- registros DNS -------------------------------------------- */
+.dns{display:flex;flex-direction:column;gap:1px;background:var(--fio);border:1px solid var(--fio);margin-top:18px}
+.dns-reg{background:var(--branco);padding:19px}
+.dns-campos{display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(96px,auto))}
+.dns-campo .rot{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta-3);margin-bottom:5px}
+.dns-campo b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.875rem}
+.dns-valor{margin-top:16px;padding-top:14px;border-top:1px dashed var(--fio);display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.dns-valor code{background:none;border:0;padding:0;font-size:.875rem;overflow-wrap:anywhere;flex:1;min-width:0;line-height:1.5}
+.copiar{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 13px;border:1px solid var(--fio-forte);background:var(--papel);color:var(--tinta-2);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copiar:hover{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.copiar[data-feito]{background:var(--verde);border-color:var(--verde);color:#fff}
+
+/* --- árvore de pastas ------------------------------------------ */
+.arvore{margin-top:18px;min-width:0;max-width:100%;padding:22px;background:var(--branco);border:1px solid var(--fio);font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.85;overflow-x:auto}
+.arvore .pasta{color:var(--azul);font-weight:500}
+.arvore .obs{color:var(--tinta-3)}
+
+/* --- tabelas ---------------------------------------------------- */
+.tab-env{overflow-x:auto;margin-top:18px;border:1px solid var(--fio);min-width:0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;background:var(--branco);min-width:0}
+table.larga{min-width:0}
+.tab-env{width:100%}
+caption{text-align:left;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em;color:var(--tinta-3);border-bottom:1px solid var(--fio)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--fio);vertical-align:top;overflow-wrap:break-word}
+@media (max-width:479px){th,td{padding:10px 9px;font-size:.875rem}caption{padding:12px 9px}thead th{font-size:.5625rem;letter-spacing:.03em}}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3);border-bottom-color:var(--fio-forte)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+th[scope=row]{font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;white-space:nowrap}
+.restrito{display:inline-block;padding:2px 7px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;background:var(--alerta-fundo);color:var(--alerta);border:1px solid #EFD4CE}
+
+.adiante{margin-top:clamp(46px,5vw,76px);padding-top:clamp(28px,3vw,36px);border-top:1px solid var(--fio);display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;padding:15px 24px;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:1.7}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--azul);transform:translateY(-1px)}
+.btn-fio{border-color:var(--fio-forte);color:var(--tinta)}
+.btn-fio:hover{border-color:var(--tinta);background:var(--branco)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.rodape{background:var(--tinta);color:rgba(255,255,255,.6);padding-block:32px;font-size:.8125rem}
+.rodape-int{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.rodape a{color:rgba(190,222,245,.85)}
+
+.js .rev{opacity:0;transform:translateY(20px)}
+.js .rev.vis{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.16,.7,.2,1),transform .75s cubic-bezier(.16,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}}
+
+@media print{
+  @page{margin:15mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;overflow:visible}
+  .nav,.gaveta,.sumario,.marcar,.adiante,.copiar,.pular,#coluna{display:none !important}
+  .js .rev,.rev{opacity:1 !important;transform:none !important}
+  .capa{background:#fff !important;color:#000;min-height:0;display:block;padding:0 0 10mm;border-bottom:1.5pt solid #000}
+  .capa::before,.capa::after{display:none}
+  .capa h1,.meta dd{color:#000}
+  .capa h1 .brilho{color:#000;-webkit-text-fill-color:#000;background:none}
+  .capa .lead{color:#333}
+  .capa .rotulo,.meta dt{color:#555 !important}
+  .meta{background:none;border:0;gap:4mm}
+  .meta > div{background:none;border:.5pt solid #999;padding:8pt;backdrop-filter:none}
+  .corpo .env{display:block}
+  .conteudo{max-width:none}
+  .etapa,.aviso,.dns-reg,.arvore,table{break-inside:avoid}
+  .aviso{background:none !important;border:.5pt solid #999;border-left:2pt solid #000}
+  .aviso h4{color:#000 !important}
+  h2,h3{break-after:avoid}
+  .rodape{background:#fff;color:#000;border-top:1pt solid #000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path d="M4 22V10a8 8 0 0 1 16 0v12"/><path d="M12 2v20M4 22h16M4 14h16"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19.5 12h-15m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></symbol>
+</defs></svg>
+
+<nav class="nav no-topo" id="nav">
+  <div class="env nav-int">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arco"/></svg>
+      <b>Integração Digital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Proposta</a>
+      <a href="vantagens.html">Os ganhos</a>
+      <a href="cadastro.html">02 · Cadastro</a>
+      <a href="configuracao.html" aria-current="page">03 · Configuração</a>
+    </div>
+    <button class="hamb" id="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu" id="icone-menu"/></svg>
+    </button>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</nav>
+<div class="gaveta" id="gaveta">
+  <div class="env gaveta-int">
+    <nav class="bloco bloco-aqui" aria-label="Blocos desta página">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+        Blocos nesta página
+      </p>
+      <a href="#dns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>01 · DNS: domínio e e-mail</a>
+      <a href="#pessoas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>02 · Contas, grupos e apelidos</a>
+      <a href="#drives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>03 · Drives compartilhados</a>
+      <a href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>04 · Agenda e reserva de salas</a>
+      <a href="#seguranca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>05 · Segurança</a>
+      <a href="#rotina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>06 · Rotina de troca</a>
+      <a href="#ad-grants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>07 · Google Ad Grants</a>
+      <a href="#conferencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>08 · Conferência final</a>
+    </nav>
+    <nav class="bloco bloco-fora" aria-label="Outras páginas do projeto">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        Ir para outra página
+      </p>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>01 · Proposta</a>
+      <a href="vantagens.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os ganhos da paróquia</a>
+      <a href="cadastro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>02 · Guia de cadastro</a>
+      <a href="configuracao.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>03 · Configuração (você está aqui)</a>
+    </nav>
+  </div>
+</div>
+
+<header class="capa" id="topo">
+  <canvas id="coluna" aria-hidden="true"></canvas>
+  <div class="env">
+    <p class="rotulo rev">Documento 03 de 03 · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <h1 class="rev" style="--d:80ms">Como configurar o <span class="brilho">Workspace</span>.</h1>
+    <p class="lead rev" style="--d:170ms">Da publicação dos registros DNS até a rotina de troca
+    de coordenação. Este é o documento que transforma a licença aprovada em uma secretaria que
+    funciona.</p>
+    <dl class="meta rev" style="--d:260ms">
+      <div><dt>Prazo de execução</dt><dd>1 a 2 dias úteis</dd></div>
+      <div><dt>Pré-requisito</dt><dd>Documento 02 concluído</dd></div>
+      <div><dt>Onde se faz</dt><dd>admin.google.com</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="corpo">
+  <div class="env">
+    <aside class="sumario" aria-label="Sumário">
+      <p class="rotulo">Blocos</p>
+      <ol id="lista-sumario">
+        <li><a href="#dns" data-alvo="dns"><span class="n">01</span><span>DNS: domínio e e-mail</span></a></li>
+        <li><a href="#pessoas" data-alvo="pessoas"><span class="n">02</span><span>Contas, grupos e apelidos</span></a></li>
+        <li><a href="#drives" data-alvo="drives"><span class="n">03</span><span>Drives compartilhados</span></a></li>
+        <li><a href="#agenda" data-alvo="agenda"><span class="n">04</span><span>Agenda e reserva de salas</span></a></li>
+        <li><a href="#seguranca" data-alvo="seguranca"><span class="n">05</span><span>Segurança</span></a></li>
+        <li><a href="#rotina" data-alvo="rotina"><span class="n">06</span><span>Rotina de troca</span></a></li>
+        <li><a href="#ad-grants" data-alvo="ad-grants"><span class="n">07</span><span>Google Ad Grants</span></a></li>
+        <li><a href="#conferencia" data-alvo="conferencia"><span class="n">08</span><span>Conferência final</span></a></li>
+      </ol>
+      <p class="contagem" id="contagem">0 de 8 blocos concluídos</p>
+    </aside>
+
+    <div class="conteudo" id="conteudo">
+
+      <!-- 01 DNS ---------------------------------------------- -->
+      <section class="etapa rev" id="dns">
+        <div class="etapa-topo"><span class="etapa-n">01</span><h2>DNS: comprovar o domínio e ligar o e-mail</h2></div>
+        <div class="prosa">
+          <p>Todos os registros abaixo são publicados no <strong>painel do Registro.br</strong>,
+          na área de DNS do domínio — não no Google. Reserve um bloco de tempo tranquilo: erro de
+          digitação aqui derruba o e-mail da paróquia inteira.</p>
+        </div>
+        <span class="caminho">Registro.br → <b>Meus domínios</b> → santateresinhacruzeiro.org.br → <b>Editar zona / DNS</b></span>
+
+        <h3>a. Comprovar a propriedade do domínio</h3>
+        <div class="prosa">
+          <p>O Google gera um registro TXT único para a sua conta. <strong>Copie o valor do
+          painel do Google</strong> — o exemplo abaixo mostra apenas o formato, cada organização
+          recebe um código diferente.</p>
+        </div>
+        <div class="dns">
+          <div class="dns-reg">
+            <div class="dns-campos">
+              <div class="dns-campo"><span class="rot">Tipo</span><b>TXT</b></div>
+              <div class="dns-campo"><span class="rot">Nome</span><b>@</b></div>
+              <div class="dns-campo"><span class="rot">TTL</span><b>padrão</b></div>
+            </div>
+            <div class="dns-valor">
+              <code>google-site-verification=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</code>
+            </div>
+          </div>
+        </div>
+
+        <h3>b. Entrega de e-mail (MX)</h3>
+        <div class="prosa">
+          <p>O Google hoje usa <strong>um único registro MX</strong>. Se você encontrar tutoriais
+          com cinco registros <code>ASPMX</code>, são anteriores a 2023 — eles ainda funcionam,
+          mas para um domínio novo use o registro único.</p>
+        </div>
+        <div class="dns">
+          <div class="dns-reg">
+            <div class="dns-campos">
+              <div class="dns-campo"><span class="rot">Tipo</span><b>MX</b></div>
+              <div class="dns-campo"><span class="rot">Nome</span><b>@</b></div>
+              <div class="dns-campo"><span class="rot">Prioridade</span><b>1</b></div>
+              <div class="dns-campo"><span class="rot">TTL</span><b>padrão</b></div>
+            </div>
+            <div class="dns-valor">
+              <code>smtp.google.com</code>
+              <button class="copiar" type="button" data-copiar="smtp.google.com">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="aviso atencao">
+          <h4>Apague os MX antigos</h4>
+          <p>Se o domínio já tiver registros MX de outro provedor, remova-os. Dois conjuntos de
+          MX convivendo fazem mensagens sumirem de forma intermitente — o pior tipo de defeito
+          para diagnosticar depois.</p>
+        </div>
+
+        <h3>c. SPF — autorizar o Google a enviar pelo domínio</h3>
+        <div class="dns">
+          <div class="dns-reg">
+            <div class="dns-campos">
+              <div class="dns-campo"><span class="rot">Tipo</span><b>TXT</b></div>
+              <div class="dns-campo"><span class="rot">Nome</span><b>@</b></div>
+              <div class="dns-campo"><span class="rot">TTL</span><b>padrão</b></div>
+            </div>
+            <div class="dns-valor">
+              <code>v=spf1 include:_spf.google.com ~all</code>
+              <button class="copiar" type="button" data-copiar="v=spf1 include:_spf.google.com ~all">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="aviso">
+          <h4>Só pode existir um SPF por domínio</h4>
+          <p>Se a paróquia já usa outro serviço de envio, junte tudo em uma linha só, com vários
+          <code>include:</code>. Dois registros SPF separados invalidam os dois.</p>
+        </div>
+
+        <h3>d. DKIM — assinar as mensagens</h3>
+        <span class="caminho">Admin → <b>Apps</b> → <b>Google Workspace</b> → <b>Gmail</b> → <b>Autenticar e-mail</b></span>
+        <ol class="acoes">
+          <li>Gere a chave de 2048 bits para o domínio. O Google mostra o nome e o valor do
+          registro.</li>
+          <li>Publique no Registro.br um TXT com nome <code>google._domainkey</code> e o valor
+          longo que o Google exibiu.</li>
+          <li>Volte ao painel do Google e clique em <strong>Iniciar autenticação</strong>. Se
+          acusar erro, aguarde a propagação e tente de novo mais tarde.</li>
+        </ol>
+
+        <h3>e. DMARC — política de proteção do nome</h3>
+        <div class="prosa">
+          <p>O DMARC impede que terceiros enviem e-mails se passando pela paróquia — golpe comum
+          com pedidos falsos de doação. Comece em modo observação (<code>p=none</code>), que só
+          relata e não bloqueia nada.</p>
+        </div>
+        <div class="dns">
+          <div class="dns-reg">
+            <div class="dns-campos">
+              <div class="dns-campo"><span class="rot">Tipo</span><b>TXT</b></div>
+              <div class="dns-campo"><span class="rot">Nome</span><b>_dmarc</b></div>
+              <div class="dns-campo"><span class="rot">TTL</span><b>padrão</b></div>
+            </div>
+            <div class="dns-valor">
+              <code>v=DMARC1; p=none; rua=mailto:admin@santateresinhacruzeiro.org.br</code>
+              <button class="copiar" type="button" data-copiar="v=DMARC1; p=none; rua=mailto:admin@santateresinhacruzeiro.org.br">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="aviso bom">
+          <h4>Depois de 30 dias, endureça a política</h4>
+          <p>Com SPF e DKIM funcionando e os relatórios limpos, troque <code>p=none</code> por
+          <code>p=quarantine</code>. Anote isso na agenda da secretaria — é a única tarefa deste
+          documento com data futura.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="dns"> Bloco concluído</label>
+      </section>
+
+      <!-- 02 PESSOAS ------------------------------------------ -->
+      <section class="etapa rev" id="pessoas">
+        <div class="etapa-topo"><span class="etapa-n">02</span><h2>Contas, grupos e apelidos</h2></div>
+        <div class="prosa">
+          <p>A regra que resolve quase tudo: <strong>contas são para pessoas, grupos são para
+          funções</strong>. Quem ocupa a função muda; o endereço da função nunca muda.</p>
+        </div>
+        <span class="caminho">Admin → <b>Diretório</b> → <b>Usuários</b> / <b>Grupos</b></span>
+
+        <div class="tab-env">
+          <table class="larga">
+            <caption>Estrutura proposta de endereços</caption>
+            <thead><tr><th scope="col">Endereço</th><th scope="col">Tipo</th><th scope="col">Para que serve</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">paroco@</th><td>Conta</td><td>Pároco. Pessoal e intransferível enquanto ele estiver na paróquia.</td></tr>
+              <tr><th scope="row">secretaria@</th><td>Conta</td><td>Posto de trabalho da secretaria. Passa de mão em mão com troca de senha.</td></tr>
+              <tr><th scope="row">admin@</th><td>Conta</td><td>Administração técnica. <strong>Não usar no dia a dia</strong> — existe para recuperar o sistema.</td></tr>
+              <tr><th scope="row">conselho@</th><td>Grupo</td><td>Encaminha para os membros atuais do conselho paroquial.</td></tr>
+              <tr><th scope="row">catequese@</th><td>Grupo</td><td>Coordenação da catequese.</td></tr>
+              <tr><th scope="row">dizimo@</th><td>Grupo</td><td>Pastoral do dízimo.</td></tr>
+              <tr><th scope="row">contato@</th><td>Apelido</td><td>Endereço público do site. Entrega em <code>secretaria@</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aviso">
+          <h4>Por que grupo e não conta compartilhada</h4>
+          <p>Um grupo não tem senha. Ao trocar a coordenação da catequese, você remove um membro
+          e adiciona outro — sem redefinir senha, sem ninguém perder acesso ao histórico, sem
+          senha circulando no WhatsApp.</p>
+        </div>
+
+        <h3>Unidades organizacionais</h3>
+        <div class="prosa">
+          <p>Crie três unidades sob a raiz. Elas permitem aplicar regras diferentes por perfil —
+          por exemplo, exigir duas etapas de todos, mas liberar compartilhamento externo só para
+          a comunicação.</p>
+        </div>
+        <div class="arvore">
+          <div><span class="pasta">/ Paróquia Santa Teresinha</span> <span class="obs">— raiz</span></div>
+          <div>&nbsp;&nbsp;├── <span class="pasta">Secretaria</span> <span class="obs">— pároco, secretaria</span></div>
+          <div>&nbsp;&nbsp;├── <span class="pasta">Pastorais</span> <span class="obs">— coordenadores</span></div>
+          <div>&nbsp;&nbsp;└── <span class="pasta">Contas técnicas</span> <span class="obs">— admin, contas de sistema</span></div>
+        </div>
+
+        <div class="aviso atencao">
+          <h4>Padrão de nomes: decida agora e nunca mais mude</h4>
+          <p>Use <code>funcao@</code> para postos e grupos, e <code>nome.sobrenome@</code> apenas
+          para pessoas que precisam de identidade própria. Misturar os dois padrões seis meses
+          depois gera endereços duplicados que ninguém sabe qual é o certo.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="pessoas"> Bloco concluído</label>
+      </section>
+
+      <!-- 03 DRIVES ------------------------------------------- -->
+      <section class="etapa rev" id="drives">
+        <div class="etapa-topo"><span class="etapa-n">03</span><h2>Drives compartilhados</h2></div>
+        <div class="prosa">
+          <p>Aqui está o coração da proposta. Em um drive compartilhado, os arquivos pertencem
+          <strong>à paróquia</strong>, não à conta de quem os criou. Se a conta for excluída, os
+          documentos permanecem.</p>
+        </div>
+        <span class="caminho">Admin → <b>Apps</b> → <b>Google Workspace</b> → <b>Drive e Documentos</b> → <b>Gerenciar drives compartilhados</b></span>
+
+        <div class="arvore">
+          <div><span class="pasta">Secretaria</span> <span class="obs">— certidões, contratos, correspondência</span></div>
+          <div><span class="pasta">Conselho Paroquial</span> <span class="obs">— atas, orçamentos, prestação de contas</span></div>
+          <div><span class="pasta">Dízimo</span> <span class="obs">— cadastro de dizimistas, relatórios</span></div>
+          <div><span class="pasta">Catequese</span> <span class="obs">— turmas, escalas, materiais</span></div>
+          <div><span class="pasta">Comunicação</span> <span class="obs">— artes, fotos, logotipos, avisos</span></div>
+          <div><span class="pasta">Arquivo Histórico</span> <span class="obs">— livros de registro digitalizados</span></div>
+        </div>
+
+        <div class="tab-env">
+          <table class="larga">
+            <caption>Quem acessa o quê</caption>
+            <thead><tr><th scope="col">Drive</th><th scope="col">Gerente</th><th scope="col">Demais acessos</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Secretaria</th><td>Pároco</td><td>Secretaria como colaboradora de conteúdo.</td></tr>
+              <tr><th scope="row">Conselho</th><td>Pároco</td><td><span class="restrito">Restrito</span> Apenas membros do conselho.</td></tr>
+              <tr><th scope="row">Dízimo</th><td>Pároco</td><td><span class="restrito">Restrito</span> Coordenação do dízimo. Contém dados pessoais.</td></tr>
+              <tr><th scope="row">Catequese</th><td>Pároco</td><td>Coordenação edita; catequistas comentam.</td></tr>
+              <tr><th scope="row">Comunicação</th><td>Pároco</td><td>Equipe edita; demais pastorais apenas leem.</td></tr>
+              <tr><th scope="row">Arquivo</th><td>Pároco</td><td>Somente leitura para todos. Depósito, não área de trabalho.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aviso critico">
+          <h4>O pároco deve ser gerente de todos os drives</h4>
+          <p>Um drive compartilhado sem nenhum gerente ativo vira um arquivo órfão: ninguém
+          consegue conceder acesso a mais alguém. Regra prática — <strong>todo drive tem no
+          mínimo dois gerentes</strong>, e um deles é sempre o pároco.</p>
+          <p>Os drives do Dízimo e do Conselho guardam dados pessoais de fiéis. Trate o acesso a
+          eles como se trata a chave do cofre da secretaria.</p>
+        </div>
+
+        <div class="aviso">
+          <h4>Compartilhamento externo</h4>
+          <p>Deixe o padrão restrito e libere link externo apenas no drive de Comunicação, onde
+          artes precisam circular. É mais fácil abrir uma exceção depois do que descobrir que a
+          ata do conselho está indexada no Google.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="drives"> Bloco concluído</label>
+      </section>
+
+      <!-- 04 AGENDA ------------------------------------------- -->
+      <section class="etapa rev" id="agenda">
+        <div class="etapa-topo"><span class="etapa-n">04</span><h2>Agenda e reserva de salas</h2></div>
+        <div class="prosa">
+          <p>Espaços físicos são cadastrados como <strong>recursos</strong>. A partir daí,
+          reservar o salão é convidar o salão para uma reunião — e o sistema recusa sozinho se já
+          estiver ocupado.</p>
+        </div>
+        <span class="caminho">Admin → <b>Diretório</b> → <b>Prédios e recursos</b> → <b>Gerenciar recursos</b></span>
+
+        <ol class="acoes">
+          <li>Cadastre o prédio <strong>Paróquia Santa Teresinha</strong> com o endereço real.</li>
+          <li>Crie um recurso para cada espaço: Igreja Matriz, Salão Paroquial, Sala de Catequese 1,
+          Sala de Catequese 2, Sala de Reuniões. Informe a capacidade — ela aparece na busca.</li>
+          <li>Crie a agenda <strong>Calendário Litúrgico</strong>, compartilhada como somente
+          leitura com toda a paróquia e editável pela secretaria.</li>
+          <li>Defina que apenas a secretaria aprova reservas do Salão e da Igreja. Salas de
+          catequese podem ser reservadas direto pelos coordenadores.</li>
+        </ol>
+
+        <div class="aviso bom">
+          <h4>A agenda litúrgica pode ir para o site</h4>
+          <p>Um calendário do Google pode ser incorporado em qualquer página. Missas, novenas e
+          festas do padroeiro passam a ser atualizados uma vez pela secretaria e aparecem
+          automaticamente para os fiéis.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="agenda"> Bloco concluído</label>
+      </section>
+
+      <!-- 05 SEGURANÇA ---------------------------------------- -->
+      <section class="etapa rev" id="seguranca">
+        <div class="etapa-topo"><span class="etapa-n">05</span><h2>Segurança</h2></div>
+        <div class="prosa">
+          <p>Uma conta de paróquia comprometida vira pedido de doação falso enviado a toda a
+          lista de fiéis, com o endereço legítimo da igreja. O prejuízo é de confiança, e não se
+          recupera com backup.</p>
+        </div>
+        <span class="caminho">Admin → <b>Segurança</b> → <b>Autenticação</b></span>
+
+        <ol class="acoes">
+          <li>Ative a <strong>verificação em duas etapas</strong> e torne obrigatória — primeiro
+          para as contas administrativas, depois, com prazo anunciado, para todo mundo.</li>
+          <li>Crie um <strong>segundo superadministrador</strong>. Uma conta administradora única
+          é um ponto de falha: se a pessoa perder o celular, a paróquia perde o sistema.</li>
+          <li>Cadastre telefone e e-mail de recuperação institucionais em cada conta.</li>
+          <li>Guarde os <strong>códigos de backup</strong> impressos, junto dos documentos
+          físicos da paróquia. É o que salva quando o celular quebra.</li>
+          <li>Ative os alertas de atividade suspeita para o endereço <code>admin@</code>.</li>
+          <li>Revise trimestralmente a lista de aplicativos de terceiros com acesso às contas.</li>
+        </ol>
+
+        <div class="aviso critico">
+          <h4>Nunca use a conta admin@ no dia a dia</h4>
+          <p>Ela existe para consertar o sistema quando algo dá errado. Se for a mesma conta que
+          lê e-mail, clica em link e navega, ela carrega o risco de uso cotidiano e leva junto o
+          poder de administrar tudo.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="seguranca"> Bloco concluído</label>
+      </section>
+
+      <!-- 06 ROTINA ------------------------------------------- -->
+      <section class="etapa rev" id="rotina">
+        <div class="etapa-topo"><span class="etapa-n">06</span><h2>Rotina de troca de coordenação</h2></div>
+        <div class="prosa">
+          <p>Este é o procedimento que a proposta prometeu ao conselho. Imprima esta seção e
+          deixe-a na pasta de procedimentos da secretaria — ela vale mais do que todo o resto no
+          dia em que for necessária.</p>
+        </div>
+
+        <h3>Quando um coordenador deixa a função</h3>
+        <ol class="acoes">
+          <li>Remova a pessoa dos <strong>grupos</strong> da função. O endereço da pastoral
+          continua funcionando, agora entregando para quem assumiu.</li>
+          <li>Remova o acesso dela aos <strong>drives compartilhados</strong> restritos. Os
+          arquivos ficam — eles nunca foram dela.</li>
+          <li>Se era uma conta de posto, como <code>secretaria@</code>, <strong>redefina a
+          senha</strong> e entregue à nova pessoa. Todo o histórico segue intacto.</li>
+          <li>Se era conta pessoal, <strong>suspenda — não exclua</strong>. Suspensa, a conta
+          bloqueia o acesso mas preserva os dados. Exclua só depois de 90 dias, com confirmação
+          do pároco.</li>
+          <li>Revise se ela era gerente de algum drive. Se sim, promova outra pessoa
+          <strong>antes</strong> de remover o acesso.</li>
+          <li>Registre a troca em um documento de histórico, no drive da Secretaria.</li>
+        </ol>
+
+        <div class="aviso atencao">
+          <h4>Nunca exclua uma conta na pressa</h4>
+          <p>Excluir remove definitivamente o que estava apenas no “Meu Drive” daquela pessoa —
+          e sempre há algo lá que deveria estar no drive compartilhado. Suspender é reversível;
+          excluir não é.</p>
+        </div>
+
+        <h3>Rotina anual</h3>
+        <ol class="acoes">
+          <li>Conferir a data de vencimento do domínio no Registro.br.</li>
+          <li>Revalidar a conta do Google para ONGs, se solicitado.</li>
+          <li>Revisar quem tem acesso a cada drive restrito e remover quem saiu.</li>
+          <li>Conferir se os dois superadministradores continuam ativos e acessíveis.</li>
+        </ol>
+
+        <label class="marcar"><input type="checkbox" data-etapa="rotina"> Bloco concluído</label>
+      </section>
+
+      <!-- 07 AD GRANTS ---------------------------------------- -->
+      <section class="etapa rev" id="ad-grants">
+        <div class="etapa-topo"><span class="etapa-n">07</span><h2>Google Ad Grants</h2></div>
+        <div class="prosa">
+          <p>A bolsa de <strong>US$ 10.000 por mês</strong> em anúncios de busca é um produto
+          separado, ativado no mesmo painel do Google para ONGs. Faça este bloco só depois que
+          o e-mail estiver funcionando — ele exige manutenção mensal, e uma conta abandonada é
+          suspensa.</p>
+        </div>
+        <span class="caminho">Painel do Google para ONGs → <b>Google Ad Grants</b> → <b>Começar</b></span>
+
+        <h3>Antes de solicitar: o site precisa passar</h3>
+        <div class="prosa">
+          <p>A reprovação quase sempre vem do site, não da instituição. Verifique estes pontos
+          no site atual da paróquia antes de pedir a bolsa.</p>
+        </div>
+        <ol class="acoes">
+          <li>O site responde em <strong>HTTPS</strong>, com cadeado válido no navegador.</li>
+          <li>O domínio do site é <strong>da paróquia</strong> e está declarado na solicitação.</li>
+          <li>Existe conteúdo real e próprio: quem somos, horários, endereço, atividades,
+          contato. Site de uma página só costuma ser recusado.</li>
+          <li>Não há anúncios de terceiros nem venda de produtos sem relação com a missão.</li>
+          <li>As informações estão atualizadas — horário de missa errado reprova por
+          “experiência de baixa qualidade”.</li>
+          <li>Carrega em tempo razoável no celular.</li>
+        </ol>
+
+        <div class="aviso atencao">
+          <h4>A paróquia usa um “.com” e vamos registrar um “.org.br”</h4>
+          <p>Decida <strong>antes</strong> qual dos dois será o site oficial e aponte a bolsa
+          para ele. Trocar o domínio depois da aprovação obriga a revalidar o site no programa.
+          O caminho mais simples: manter o site no endereço atual e usar o
+          <code>.org.br</code> nos e-mails, ou migrar tudo antes de solicitar a bolsa.</p>
+        </div>
+
+        <h3>Estrutura mínima da conta</h3>
+        <div class="prosa">
+          <p>O programa recusa contas mal montadas. Esta é a estrutura que atende às regras e
+          faz sentido para uma paróquia.</p>
+        </div>
+
+        <div class="tab-env">
+          <table class="larga">
+            <caption>Campanhas sugeridas</caption>
+            <thead><tr><th scope="col">Campanha</th><th scope="col">Para quem busca</th><th scope="col">Leva para</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Missas</th><td>Horário de missa, igreja perto de mim, missa de domingo</td><td>Página de horários</td></tr>
+              <tr><th scope="row">Sacramentos</th><td>Batizado, casamento na igreja, primeira comunhão</td><td>Página da secretaria</td></tr>
+              <tr><th scope="row">Catequese</th><td>Inscrição catequese, crisma, curso de noivos</td><td>Página da catequese</td></tr>
+              <tr><th scope="row">Ação social</th><td>Doação de alimentos, pastoral da criança, voluntariado</td><td>Página da pastoral social</td></tr>
+              <tr><th scope="row">Eventos</th><td>Festa do padroeiro, quermesse, novena</td><td>Página do evento</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="acoes">
+          <li>Cada campanha precisa de <strong>ao menos 2 grupos de anúncios</strong>, e cada
+          grupo de <strong>2 anúncios</strong>.</li>
+          <li>Nada de palavras-chave de uma só palavra ou genéricas demais — elas são bloqueadas
+          pelo programa.</li>
+          <li>Configure a <strong>segmentação geográfica</strong> para Brasília e entorno. Sem
+          isso, a bolsa é gasta com quem nunca virá à paróquia.</li>
+          <li>Adicione ao menos <strong>2 extensões de sitelink</strong> por campanha.</li>
+          <li>Configure o <strong>acompanhamento de conversões</strong> — é obrigatório. Uma
+          conversão válida pode ser o clique no telefone da secretaria ou o acesso à página de
+          horários.</li>
+          <li>O lance máximo padrão é de <strong>US$ 2,00 por clique</strong>. Estratégias de
+          lances inteligentes podem ultrapassar esse teto.</li>
+        </ol>
+
+        <div class="aviso critico">
+          <h4>A regra que derruba a maioria das contas: 5% de cliques</h4>
+          <p>Se a taxa de cliques ficar abaixo de <strong>5% ao mês</strong> por dois meses
+          seguidos, a conta é suspensa. A causa quase sempre é palavra-chave ampla demais:
+          anunciar para “igreja” traz milhares de exibições e quase nenhum clique.</p>
+          <p>O remédio é o contrário do instinto: <strong>menos palavras-chave e mais
+          específicas</strong>. “Horário de missa Cruzeiro Novo” rende muito melhor do que
+          “igreja católica”.</p>
+        </div>
+
+        <h3>Manutenção mensal — 20 minutos</h3>
+        <ol class="acoes">
+          <li>Entrar na conta pelo menos uma vez no mês. Só o login já conta.</li>
+          <li>Conferir a taxa de cliques do período e pausar o que estiver abaixo de 5%.</li>
+          <li>Adicionar palavras-chave negativas para buscas irrelevantes que apareceram.</li>
+          <li>Fazer alguma alteração real a cada 90 dias — novo anúncio, novo grupo, ajuste de
+          texto.</li>
+          <li>Atualizar os textos conforme o calendário: quaresma, festa do padroeiro,
+          inscrições da catequese, Natal.</li>
+          <li>Responder à pesquisa anual do Google quando ela chegar.</li>
+        </ol>
+
+        <div class="aviso">
+          <h4>Defina um responsável nomeado</h4>
+          <p>Este é o único bloco deste documento que não termina. Sem uma pessoa com nome e
+          sobrenome encarregada da revisão mensal, a bolsa será suspensa em poucos meses — e
+          reativar dá mais trabalho do que manter.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="ad-grants"> Bloco concluído</label>
+      </section>
+
+      <!-- 08 CONFERÊNCIA -------------------------------------- -->
+      <section class="etapa rev" id="conferencia">
+        <div class="etapa-topo"><span class="etapa-n">08</span><h2>Conferência final</h2></div>
+        <div class="prosa">
+          <p>Antes de anunciar os novos endereços à comunidade, teste. Um e-mail divulgado no
+          mural que não recebe mensagens custa mais credibilidade do que o sistema antigo.</p>
+        </div>
+        <ol class="acoes">
+          <li>Envie uma mensagem de fora, de um Gmail pessoal, para
+          <code>secretaria@santateresinhacruzeiro.org.br</code> e confirme a chegada.</li>
+          <li>Responda de dentro para fora e verifique que a mensagem <strong>não caiu em
+          spam</strong> no destinatário.</li>
+          <li>Envie um teste para um serviço de verificação de autenticação, como o
+          <a href="https://www.mail-tester.com" rel="noopener">mail-tester.com</a>, e confirme
+          que SPF, DKIM e DMARC aparecem como aprovados.</li>
+          <li>Escreva para um grupo, como <code>conselho@</code>, e confirme que todos os
+          membros receberam.</li>
+          <li>Faça uma reserva de teste do Salão Paroquial e tente reservar de novo no mesmo
+          horário — o sistema deve recusar.</li>
+          <li>Salve um arquivo em um drive compartilhado com uma conta e abra com outra.</li>
+          <li>Só então imprima os novos endereços e comunique à comunidade.</li>
+        </ol>
+
+        <div class="aviso bom">
+          <h4>Deixe o e-mail antigo funcionando por seis meses</h4>
+          <p>Configure o endereço antigo para encaminhar automaticamente para o novo e responda
+          avisando da mudança. Fornecedores, cartório e diocese levam meses para atualizar seus
+          cadastros.</p>
+        </div>
+
+        <label class="marcar"><input type="checkbox" data-etapa="conferencia"> Bloco concluído</label>
+      </section>
+
+      <div class="adiante">
+        <a class="btn btn-fio" href="cadastro.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-volta"/></svg>
+          Documento 02 · Cadastro
+        </a>
+        <a class="btn btn-tinta" href="index.html">
+          Voltar à proposta
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <p>Documento 03 · Configuração — Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <p><a href="index.html">Proposta</a> · <a href="vantagens.html">Os ganhos</a> · <a href="cadastro.html">Cadastro</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var CHAVE = "stcn-config-progresso";
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* --- revelação ao rolar ------------------------------------- */
+  var alvos = document.querySelectorAll(".rev");
+  if (semMovimento.matches || !("IntersectionObserver" in window)) {
+    for (var r = 0; r < alvos.length; r++) alvos[r].classList.add("vis");
+  } else {
+    var obsRev = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("vis"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    for (var s = 0; s < alvos.length; s++) obsRev.observe(alvos[s]);
+  }
+
+  /* --- progresso por bloco ------------------------------------ */
+  var caixas = document.querySelectorAll(".marcar input[type=checkbox]");
+  var contagem = document.getElementById("contagem");
+  var barra = document.getElementById("progresso");
+  var linksSum = document.querySelectorAll("#lista-sumario a");
+
+  function ler(){
+    try { return JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function gravar(estado){
+    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+  }
+  function atualizar(){
+    var feitas = 0;
+    for (var i = 0; i < caixas.length; i++) if (caixas[i].checked) feitas++;
+    var total = caixas.length;
+    if (contagem) contagem.textContent = feitas + " de " + total + " blocos concluídos";
+    if (barra) barra.style.transform = "scaleX(" + (total ? feitas / total : 0) + ")";
+    for (var k = 0; k < linksSum.length; k++) {
+      var alvo = linksSum[k].getAttribute("data-alvo");
+      var cx = document.querySelector('.marcar input[data-etapa="' + alvo + '"]');
+      linksSum[k].classList.toggle("feito", !!(cx && cx.checked));
+    }
+  }
+
+  var estado = ler();
+  for (var i = 0; i < caixas.length; i++) {
+    (function(c){
+      if (estado[c.dataset.etapa]) c.checked = true;
+      c.addEventListener("change", function(){
+        var e = ler();
+        if (c.checked) e[c.dataset.etapa] = 1; else delete e[c.dataset.etapa];
+        gravar(e);
+        atualizar();
+      });
+    })(caixas[i]);
+  }
+  atualizar();
+
+  /* --- copiar valores de DNS --------------------------------- */
+  var botoes = document.querySelectorAll(".copiar");
+  for (var b = 0; b < botoes.length; b++) {
+    (function(btn){
+      function confirmar(){
+        btn.textContent = "Copiado";
+        btn.setAttribute("data-feito", "");
+        setTimeout(function(){
+          btn.textContent = "Copiar";
+          btn.removeAttribute("data-feito");
+        }, 1800);
+      }
+      function reserva(texto){
+        var campo = document.createElement("textarea");
+        campo.value = texto;
+        campo.setAttribute("readonly", "");
+        campo.style.position = "fixed";
+        campo.style.opacity = "0";
+        document.body.appendChild(campo);
+        campo.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(campo);
+        confirmar();
+      }
+      btn.addEventListener("click", function(){
+        var texto = btn.getAttribute("data-copiar");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(confirmar, function(){ reserva(texto); });
+        } else {
+          reserva(texto);
+        }
+      });
+    })(botoes[b]);
+  }
+
+  /* --- menu do celular ---------------------------------------- */
+  var btn = document.getElementById("btn-menu");
+  var gaveta = document.getElementById("gaveta");
+  var iconeMenu = document.getElementById("icone-menu");
+  function fecharMenu(){
+    gaveta.removeAttribute("data-aberta");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.setAttribute("href", "#i-menu");
+  }
+  btn.addEventListener("click", function(){
+    if (gaveta.hasAttribute("data-aberta")) { fecharMenu(); return; }
+    gaveta.setAttribute("data-aberta", "");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Fechar menu");
+    iconeMenu.setAttribute("href", "#i-fechar");
+  });
+  gaveta.addEventListener("click", function(e){ if (e.target.tagName === "A") fecharMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecharMenu(); });
+
+  /* --- nav sobre a capa --------------------------------------- */
+  var nav = document.getElementById("nav");
+  var capa = document.getElementById("topo");
+  function aoRolar(){
+    nav.classList.toggle("no-topo", document.documentElement.scrollTop < capa.offsetHeight - 80);
+  }
+  document.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* --- seção ativa no sumário --------------------------------- */
+  var secoes = document.querySelectorAll(".etapa[id]");
+  if ("IntersectionObserver" in window && secoes.length) {
+    var obsNav = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (!e.isIntersecting) return;
+        for (var k = 0; k < linksSum.length; k++) {
+          linksSum[k].classList.toggle("ativo", linksSum[k].getAttribute("href") === "#" + e.target.id);
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+    for (var m = 0; m < secoes.length; m++) obsNav.observe(secoes[m]);
+  }
+
+  /* --- as 16 colunas da Catedral de Brasília ------------------ */
+  var cv = document.getElementById("coluna");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (ctx) {
+    var COLUNAS = 16, TORCAO = 2.15, TAU = Math.PI * 2;
+    var larg = 0, alt = 0, fase = 0, montagem = 0, rodando = false, visivel = true;
+
+    function medir(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = cv.clientWidth; alt = cv.clientHeight;
+      if (!larg || !alt) return;
+      cv.width = Math.round(larg * dpr);
+      cv.height = Math.round(alt * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar(p, f){
+      if (!larg || !alt) return;
+      ctx.clearRect(0, 0, larg, alt);
+      var cx = larg / 2, cy = alt / 2;
+      var r = Math.min(larg, alt) * 0.35;
+      var h = alt * 0.72, ky = 0.24;
+      var torcao = TORCAO * p;
+
+      var luz = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.1);
+      luz.addColorStop(0, "rgba(58,132,201," + (0.28 * p) + ")");
+      luz.addColorStop(0.45, "rgba(31,122,107," + (0.15 * p) + ")");
+      luz.addColorStop(1, "rgba(5,15,33,0)");
+      ctx.fillStyle = luz;
+      ctx.fillRect(0, 0, larg, alt);
+
+      for (var sg = -1; sg <= 1; sg += 2) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + sg * h / 2, r, r * ky, 0, 0, TAU);
+        ctx.strokeStyle = "rgba(190,222,245," + (0.13 * p) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < COLUNAS; i++) {
+        var a = (i / COLUNAS) * TAU + f;
+        var b = a + torcao;
+        var x1 = cx + r * Math.cos(a), y1 = cy + h / 2 + r * ky * Math.sin(a);
+        var x2 = cx + r * Math.cos(b), y2 = cy - h / 2 + r * ky * Math.sin(b);
+        var frente = ((Math.sin(a) + Math.sin(b)) / 2 + 1) / 2;
+        var op = (0.10 + 0.52 * frente) * p;
+
+        var g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, "rgba(40,104,178," + op + ")");
+        g.addColorStop(0.5, "rgba(120,186,224," + op + ")");
+        g.addColorStop(1, "rgba(143,207,192," + (op * 0.85) + ")");
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5 + 7 * frente;
+        ctx.globalAlpha = 0.15;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 0.8 + 1.4 * frente;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function laco(){
+      if (!rodando) return;
+      if (montagem < 1) montagem = Math.min(montagem + 0.011, 1);
+      fase += 0.0011;
+      desenhar(1 - Math.pow(1 - montagem, 3), fase);
+      requestAnimationFrame(laco);
+    }
+    function tocar(){
+      if (rodando || semMovimento.matches || document.hidden || !visivel) return;
+      rodando = true;
+      requestAnimationFrame(laco);
+    }
+    function parar(){ rodando = false; }
+
+    medir();
+    if (semMovimento.matches) { montagem = 1; desenhar(1, 0); } else { tocar(); }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) parar(); else tocar();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entradas){
+        visivel = entradas[0].isIntersecting;
+        if (visivel) tocar(); else parar();
+      }, { threshold: 0 }).observe(cv);
+    }
+
+    var espera;
+    window.addEventListener("resize", function(){
+      clearTimeout(espera);
+      espera = setTimeout(function(){ medir(); if (!rodando) desenhar(1, fase); }, 150);
+    });
+  }
+})();
+</script>
+</body>
+</html>
