@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que Descobrimos</title>
+<meta name="description" content="Levantamento de setembro de 2026 sobre a situação real da Paróquia Santa Teresinha do Cruzeiro Novo: o CNPJ é filial da Mitra Arquidiocesana, a Arquidiocese já usa Google Workspace, e o domínio atual pertence a terceiro.">
+<meta name="theme-color" content="#07172F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Que Descobrimos">
+<meta property="og:description" content="Três achados que mudaram o projeto — com as evidências.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+/* ==========================================================
+   PARÓQUIA SANTA TERESINHA — LEVANTAMENTO
+   ========================================================== */
+:root{
+  --azul:#1B4B8F; --azul-esc:#12365F; --azul-noite:#07172F; --azul-fundo:#050F21;
+  --azul-claro:#8FBEE0; --azul-vidro:#BEDEF5;
+  --verde:#1F7A6B; --verde-claro:#8FCFC0;
+  --ambar:#8A5B10; --ambar-fundo:#FBF3E2; --ambar-fio:#EBDCBE;
+  --alerta:#9A3B2E; --alerta-fundo:#FBEDEA; --alerta-fio:#EFD4CE;
+  --branco:#FFFFFF; --papel:#F6F7F5;
+  --fio:#D3D5D1; --fio-forte:#B4B7B3;
+  --tinta:#14171A; --tinta-2:#3B424A; --tinta-3:#6A7178;
+  --gut:clamp(20px,5vw,48px); --maxw:1200px; --nav-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.62 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--azul);color:#fff}
+img,svg,canvas{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"wdth" 112}
+h1{font-size:clamp(2.05rem,1.05rem + 4.7vw,5rem);line-height:.97;letter-spacing:-.036em;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.3rem);line-height:1.06;letter-spacing:-.026em;font-weight:700}
+h3{font-size:1.0625rem;line-height:1.3;letter-spacing:-.008em;font-weight:600;font-variation-settings:"wdth" 106}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--azul)}
+.rotulo{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-3)}
+.lead{font-size:clamp(1.04rem,.96rem + .4vw,1.26rem);line-height:1.52;color:var(--tinta-2)}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.875em;background:var(--branco);border:1px solid var(--fio);padding:2px 6px;overflow-wrap:anywhere}
+
+.env{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.faixa{padding-block:clamp(52px,7vw,100px)}
+.faixa + .faixa{border-top:1px solid var(--fio)}
+.cabeca{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(30px,3.6vw,48px)}
+.cabeca .lead{max-width:62ch}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--azul);color:#fff;padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.heroi :focus-visible,.escuro :focus-visible{outline-color:var(--azul-vidro)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);background:rgba(246,247,245,.93);border-bottom:1px solid var(--fio);transition:background .3s,border-color .3s}
+@supports (backdrop-filter:blur(8px)){.nav{backdrop-filter:blur(12px)}}
+.nav.no-topo{background:rgba(7,23,47,.55);border-bottom-color:rgba(190,222,245,.14)}
+.nav.no-topo .marca,.nav.no-topo .nav-links a{color:rgba(233,242,250,.86)}
+.nav.no-topo .marca svg{color:var(--azul-claro)}
+.nav.no-topo .nav-links a[aria-current=page]{color:#fff;border-color:rgba(190,222,245,.5)}
+.nav-int{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);flex:none;transition:color .3s}
+.marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
+.marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
+.nav-links{display:none;gap:4px}
+@media (min-width:1300px){.nav-links{display:flex}}
+.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 10px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{border-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--azul-claro);transform:scaleX(0);transform-origin:0 50%}
+.hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
+.nav.no-topo .hamb{color:rgba(233,242,250,.9)}
+@media (min-width:1300px){.hamb{display:none}}
+.hamb svg{width:22px;height:22px;stroke-width:1.6}
+.gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
+.gaveta[data-aberta]{display:block}
+.gaveta-int{padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.bloco{border:1px solid var(--fio)}
+.bloco-tit{display:flex;align-items:center;gap:9px;padding:11px 16px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--fio)}
+.bloco-tit svg{width:13px;height:13px;flex:none;stroke-width:2}
+.bloco a{display:flex;align-items:center;gap:11px;padding:14px 16px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.35;border-bottom:1px solid var(--fio)}
+.bloco a:last-child{border-bottom:0}
+.bloco a svg{width:14px;height:14px;flex:none;stroke-width:2}
+.bloco-aqui{background:var(--branco)}
+.bloco-aqui .bloco-tit{background:var(--papel);color:var(--tinta-3)}
+.bloco-aqui .bloco-tit svg,.bloco-aqui a svg{color:var(--tinta-3)}
+.bloco-aqui a{color:var(--tinta-2)}
+.bloco-fora{background:var(--azul-noite);border-color:var(--azul-noite)}
+.bloco-fora .bloco-tit{background:rgba(190,222,245,.09);color:var(--azul-claro);border-bottom-color:rgba(190,222,245,.2)}
+.bloco-fora .bloco-tit svg{color:var(--verde-claro)}
+.bloco-fora a{color:#fff;border-bottom-color:rgba(190,222,245,.16)}
+.bloco-fora a svg{color:var(--verde-claro)}
+.bloco-fora a[aria-current=page]{color:rgba(190,222,245,.45)}
+.bloco-fora a[aria-current=page] svg{color:rgba(190,222,245,.35)}
+
+/* --- herói ---------------------------------------------------- */
+.heroi{position:relative;overflow:hidden;isolation:isolate;background:var(--azul-fundo);color:#fff;min-height:min(70svh,700px);display:flex;align-items:center;padding-top:calc(var(--nav-h) + clamp(40px,5vw,64px));padding-bottom:clamp(40px,5vw,64px)}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(66% 62% at 74% 44%,rgba(27,75,143,.55),transparent 66%),
+  radial-gradient(48% 44% at 80% 64%,rgba(31,122,107,.34),transparent 70%),
+  radial-gradient(88% 70% at 2% 98%,rgba(18,54,95,.6),transparent 72%)}
+.heroi::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-2;background:linear-gradient(to top,var(--azul-fundo),transparent);pointer-events:none}
+#coluna{position:absolute;z-index:-3;pointer-events:none;right:-3%;top:50%;transform:translateY(-50%);width:min(640px,68vw);aspect-ratio:1/1.05}
+@media (max-width:899px){#coluna{right:-30%;opacity:.45}}
+.heroi .env{position:relative;z-index:1}
+.heroi .rotulo{color:var(--azul-claro)}
+.heroi h1{color:#fff;margin-top:16px;max-width:min(100%,13ch);text-shadow:0 2px 40px rgba(5,15,33,.55)}
+.heroi h1 .brilho{background:linear-gradient(96deg,#fff 10%,var(--azul-vidro) 55%,var(--verde-claro) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi .lead{color:rgba(226,238,248,.8);max-width:58ch;margin-top:20px}
+.data{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--azul-claro)}
+
+/* --- achados --------------------------------------------------- */
+.achado{border:1px solid var(--fio);background:var(--branco);margin-bottom:clamp(20px,2.4vw,28px)}
+.achado-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;padding:20px clamp(18px,2.2vw,26px);border-bottom:1px solid var(--fio);background:var(--papel)}
+.achado-topo .n{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--azul);flex:none}
+.achado-topo h3{flex:1;min-width:14ch;font-size:1.14rem}
+.achado-corpo{padding:clamp(20px,2.4vw,28px) clamp(18px,2.2vw,26px)}
+.achado-corpo p{font-size:.9375rem;color:var(--tinta-2);max-width:70ch}
+.achado-corpo p + p{margin-top:.85em}
+.selo-a{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.1em;padding:4px 9px;flex:none;white-space:nowrap}
+.selo-a.bom{background:var(--verde);color:#fff}
+.selo-a.ruim{background:var(--alerta);color:#fff}
+.selo-a.neutro{background:var(--azul);color:#fff}
+
+/* --- blocos de evidência --------------------------------------- */
+.prova{margin-top:20px;border:1px solid var(--azul-noite);background:var(--azul-noite);overflow:hidden}
+.prova-cab{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 16px;border-bottom:1px solid rgba(190,222,245,.18);background:rgba(190,222,245,.07)}
+.prova-cab .tag{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.1em;color:var(--verde-claro)}
+.prova-cab .cmd{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:rgba(226,238,248,.72);overflow-wrap:anywhere}
+.prova-corpo{padding:16px;overflow-x:auto}
+.prova pre{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.75rem;line-height:1.75;color:var(--azul-vidro);white-space:pre}
+.prova pre .k{color:rgba(226,238,248,.55)}
+.prova pre .v{color:#fff;font-weight:500}
+.prova pre .g{color:var(--verde-claro);font-weight:500}
+.prova pre .r{color:#E9A79E;font-weight:500}
+.prova .fonte{padding:11px 16px;border-top:1px solid rgba(190,222,245,.18);font-family:"IBM Plex Mono",monospace;font-size:.625rem;color:rgba(226,238,248,.5)}
+
+/* --- antes e depois -------------------------------------------- */
+.mudou{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.mudou{grid-template-columns:1fr 1fr}}
+.mudou > *{min-width:0}
+.lado{background:var(--branco);padding:clamp(24px,2.8vw,32px)}
+.lado .quando{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em}
+.lado h3{margin-top:10px}
+.lado ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.lado li{display:flex;gap:11px;font-size:.9375rem;line-height:1.5}
+.lado li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px}
+.lado.antes{background:#FCF8F7}
+.lado.antes .quando{color:var(--alerta)}
+.lado.antes li{color:var(--tinta-2)}
+.lado.antes li::before{background:var(--alerta)}
+.lado.agora{background:rgba(31,122,107,.05)}
+.lado.agora .quando{color:var(--verde)}
+.lado.agora li{color:var(--tinta)}
+.lado.agora li::before{background:var(--verde)}
+
+/* --- perguntas abertas ------------------------------------------ */
+.abertas{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:760px){.abertas{grid-template-columns:repeat(2,1fr)}}
+.abertas > *{min-width:0}
+.aberta{background:var(--branco);padding:22px}
+.aberta .q{display:block;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;line-height:1.35}
+.aberta p{margin-top:9px;font-size:.875rem;color:var(--tinta-3);line-height:1.5}
+.aberta .quem{display:inline-block;margin-top:12px;padding:3px 8px;font-family:"IBM Plex Mono",monospace;font-size:.5625rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ambar-fundo);color:var(--ambar);border:1px solid var(--ambar-fio)}
+
+/* --- cenários ---------------------------------------------------- */
+.cenarios{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:900px){.cenarios{grid-template-columns:repeat(3,1fr)}}
+.cenarios > *{min-width:0}
+.cen{background:var(--branco);padding:clamp(24px,2.8vw,30px);border-top:4px solid var(--fio-forte)}
+.cen .letra{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.1em;color:var(--tinta-3)}
+.cen h3{margin-top:10px}
+.cen p{margin-top:11px;font-size:.9375rem;color:var(--tinta-2);line-height:1.55}
+.cen .efeito{display:block;margin-top:14px;padding-top:13px;border-top:1px solid var(--fio);font-size:.875rem;line-height:1.5}
+.cen.a{border-top-color:var(--verde)}
+.cen.a .efeito{color:var(--verde)}
+.cen.b{border-top-color:var(--ambar)}
+.cen.b .efeito{color:var(--ambar)}
+.cen.c{border-top-color:var(--alerta)}
+.cen.c .efeito{color:var(--alerta)}
+
+/* --- próximo passo ----------------------------------------------- */
+.escuro{background:var(--azul-noite);color:#fff;position:relative;overflow:hidden}
+.escuro::before{content:"";position:absolute;inset:0;background:radial-gradient(66% 70% at 78% 18%,rgba(31,122,107,.28),transparent 64%)}
+.escuro .env{position:relative}
+.escuro h2{color:#fff}
+.escuro .rotulo{color:var(--azul-claro)}
+.escuro .lead{color:rgba(233,242,250,.76)}
+.contato{display:grid;gap:1px;background:rgba(190,222,245,.18);border:1px solid rgba(190,222,245,.18);margin-top:clamp(26px,3vw,38px)}
+@media (min-width:680px){.contato{grid-template-columns:repeat(2,1fr)}}
+.contato > *{min-width:0}
+.ct{background:var(--azul-noite);padding:24px}
+.ct .rot{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro)}
+.ct .v{display:block;margin-top:10px;font-family:Archivo,sans-serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:-.02em;overflow-wrap:anywhere}
+/* cartão claro sobre a faixa escura — a única ação a tomar */
+.cartao-padre{margin-top:clamp(26px,3vw,38px);background:var(--branco);color:var(--tinta);padding:clamp(26px,3vw,38px);border-left:5px solid var(--verde)}
+.cartao-padre .rot{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--verde)}
+.cartao-padre blockquote{margin:18px 0 0;padding-left:20px;border-left:3px solid var(--azul-claro);font-size:clamp(1rem,.94rem + .4vw,1.16rem);line-height:1.6;color:var(--tinta)}
+.cartao-padre blockquote strong{color:var(--azul)}
+.devolta-tit{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--tinta-3)}
+.devolta{list-style:none;margin:14px 0 0;padding:0;counter-reset:d;display:flex;flex-direction:column;gap:11px}
+.devolta li{display:flex;gap:12px;font-size:.9375rem;color:var(--tinta-2);line-height:1.5}
+.devolta li::before{counter-increment:d;content:counter(d);flex:none;width:19px;height:19px;margin-top:2px;display:grid;place-items:center;background:var(--azul);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:.625rem}
+.porque{margin-top:24px;padding-top:20px;border-top:1px solid var(--fio);font-size:.9375rem;color:var(--tinta-2)}
+.porque b{color:var(--tinta)}
+.nao-mandar{margin-top:16px;font-size:.875rem;color:var(--tinta-3);line-height:1.55}
+.perguntar{margin-top:clamp(26px,3vw,38px);padding:clamp(24px,3vw,32px);border:1px solid rgba(190,222,245,.26);background:rgba(190,222,245,.07)}
+.perguntar .rot{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro)}
+.perguntar ol{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:13px}
+.perguntar li{color:rgba(233,242,250,.9);font-size:.9375rem;line-height:1.55}
+.perguntar li::marker{color:var(--verde-claro);font-family:"IBM Plex Mono",monospace;font-size:.8125rem}
+
+.aviso{margin:24px 0 0;padding:22px 24px;border-left:3px solid var(--verde);background:rgba(31,122,107,.06);border-block:1px solid rgba(31,122,107,.2);border-right:1px solid rgba(31,122,107,.2)}
+.aviso h3{margin-bottom:8px;color:var(--verde)}
+.aviso p{font-size:.9375rem;color:var(--tinta-2)}
+.aviso p + p{margin-top:.7em}
+.aviso.atencao{border-left-color:var(--ambar);background:var(--ambar-fundo);border-block-color:var(--ambar-fio);border-right-color:var(--ambar-fio)}
+.aviso.atencao h3{color:var(--ambar)}
+
+.adiante{margin-top:clamp(36px,4vw,52px);display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;padding:15px 24px;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:1.7}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--azul)}
+.btn-fio{border-color:var(--fio-forte);color:var(--tinta)}
+.btn-fio:hover{border-color:var(--tinta);background:var(--branco)}
+.rodape{background:var(--tinta);color:rgba(255,255,255,.6);padding-block:32px;font-size:.8125rem}
+.rodape-int{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.rodape a{color:rgba(190,222,245,.85)}
+
+.js .rev{opacity:0;transform:translateY(20px)}
+.js .rev.vis{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.16,.7,.2,1),transform .75s cubic-bezier(.16,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}}
+
+@media print{
+  @page{margin:15mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;overflow:visible}
+  .nav,.gaveta,.adiante,.pular,#coluna{display:none !important}
+  .js .rev,.rev{opacity:1 !important;transform:none !important}
+  .heroi{background:#fff !important;color:#000;min-height:0;display:block;padding:0 0 10mm;border-bottom:1.5pt solid #000}
+  .heroi::before,.heroi::after,.escuro::before{display:none}
+  .heroi h1,.escuro h2{color:#000}
+  .heroi h1 .brilho{color:#000;-webkit-text-fill-color:#000;background:none}
+  .heroi .lead,.escuro .lead{color:#333}
+  .heroi .rotulo,.escuro .rotulo,.data{color:#555 !important}
+  .prova,.prova-cab,.escuro,.ct,.perguntar{background:#fff !important;border:.5pt solid #999}
+  .cartao-padre{background:#fff !important;border:.5pt solid #666;border-left:2.5pt solid #000;break-inside:avoid}
+  .cartao-padre .rot,.devolta-tit{color:#000 !important}
+  .devolta li::before{background:#000 !important;color:#fff !important}
+  .prova pre,.prova pre .v,.prova pre .g,.prova pre .r,.prova-cab .cmd,.prova-cab .tag,.prova .fonte{color:#000 !important}
+  .ct .rot,.ct .v,.perguntar .rot,.perguntar li{color:#000 !important}
+  .contato{background:none;border:0;gap:3mm}
+  .faixa{padding-block:9mm}
+  .achado,.prova,.lado,.aberta,.cen,.aviso,.perguntar{break-inside:avoid}
+  .mudou,.abertas,.cenarios{background:none;gap:0;border:0}
+  .lado,.aberta,.cen{border:.5pt solid #ccc}
+  .aviso{background:none !important;border:.5pt solid #999;border-left:2pt solid #000}
+  .aviso h3{color:#000 !important}
+  h2,h3{break-after:avoid}
+  .rodape{background:#fff;color:#000;border-top:1pt solid #000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<a class="pular" href="#achados">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path d="M4 22V10a8 8 0 0 1 16 0v12"/><path d="M12 2v20M4 22h16M4 14h16"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9.5V3.5h10v6M7 18H5.2A1.2 1.2 0 0 1 4 16.8v-5.1A1.2 1.2 0 0 1 5.2 10.5h13.6a1.2 1.2 0 0 1 1.2 1.2v5.1a1.2 1.2 0 0 1-1.2 1.2H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></symbol>
+</defs></svg>
+
+<nav class="nav no-topo" id="nav">
+  <div class="env nav-int">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arco"/></svg>
+      <b>Integração Digital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Proposta</a>
+      <a href="descobertas.html" aria-current="page">Descobertas</a>
+      <a href="vantagens.html">Os ganhos</a>
+      <a href="riscos.html">Os riscos</a>
+      <a href="decisoes.html">Decisões</a>
+      <a href="cadastro.html">Cadastro</a>
+      <a href="configuracao.html">Configuração</a>
+    </div>
+    <button class="hamb" id="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu" id="icone-menu"/></svg>
+    </button>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</nav>
+<div class="gaveta" id="gaveta">
+  <div class="env gaveta-int">
+    <nav class="bloco bloco-aqui" aria-label="Seções desta página">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+        Nesta página
+      </p>
+      <a href="#achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Os três achados</a>
+      <a href="#mudou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O que mudou no projeto</a>
+      <a href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O que ainda não sabemos</a>
+      <a href="#cenarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Os três cenários</a>
+      <a href="#proximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O próximo passo</a>
+    </nav>
+    <nav class="bloco bloco-fora" aria-label="Outras páginas do projeto">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        Ir para outra página
+      </p>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>01 · Proposta</a>
+      <a href="descobertas.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Descobertas (você está aqui)</a>
+      <a href="vantagens.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os ganhos da paróquia</a>
+      <a href="riscos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os riscos do projeto</a>
+      <a href="decisoes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Decisões e providências</a>
+      <a href="cadastro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>02 · Guia de cadastro</a>
+      <a href="configuracao.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>03 · Guia de configuração</a>
+    </nav>
+  </div>
+</div>
+
+<header class="heroi" id="topo">
+  <canvas id="coluna" aria-hidden="true"></canvas>
+  <div class="env">
+    <p class="rotulo rev">Levantamento · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <h1 class="rev" style="--d:80ms">O que <span class="brilho">descobrimos</span>.</h1>
+    <p class="lead rev" style="--d:170ms">Três verificações feitas em fontes públicas mudaram o
+    projeto por completo — uma delas eliminou o maior risco que existia. Esta página registra o
+    que foi encontrado, com as evidências, e o que ainda falta confirmar.</p>
+    <p class="data rev" style="--d:250ms">Levantamento de 3 de setembro de 2026</p>
+  </div>
+</header>
+
+<!-- achados -------------------------------------------------------- -->
+<section class="faixa" id="achados">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Os achados</p>
+      <h2>Três verificações, três surpresas</h2>
+      <p class="lead">Todas feitas em bases públicas e gratuitas, sem acesso privilegiado a nada.
+      Qualquer pessoa consegue repetir.</p>
+    </div>
+
+    <div class="rev">
+
+      <!-- 01 -->
+      <article class="achado">
+        <div class="achado-topo">
+          <span class="n">ACHADO 01</span>
+          <h3>A paróquia não é pessoa jurídica — é filial da Mitra</h3>
+          <span class="selo-a neutro">Muda o caminho</span>
+        </div>
+        <div class="achado-corpo">
+          <p>O CNPJ da paróquia termina em <code>/0026-78</code>. Esse sufixo indica
+          <strong>estabelecimento número 26</strong>, e não matriz. Consultando a base da Receita
+          Federal, a razão social é a da arquidiocese e "Paróquia Santa Teresinha" é apenas o
+          nome fantasia.</p>
+
+          <div class="prova">
+            <div class="prova-cab">
+              <span class="tag">Consulta</span>
+              <span class="cmd">CNPJ 00.108.217/0026-78 · base pública da Receita Federal</span>
+            </div>
+            <div class="prova-corpo">
+<pre><span class="k">Razão Social ........</span> <span class="v">MITRA ARQUIDIOCESANA DE BRASILIA</span>
+<span class="k">Nome Fantasia .......</span> <span class="v">PAROQUIA SANTA TERESINHA</span>
+<span class="k">Matriz / Filial .....</span> <span class="r">Filial</span>
+<span class="k">Natureza Jurídica ...</span> <span class="r">322-0 — Organização Religiosa</span>
+<span class="k">Situação Cadastral ..</span> <span class="g">ATIVA</span>  <span class="k">desde 28/07/1998</span>
+<span class="k">CNAE Principal ......</span> <span class="v">9491-0/00 — Organizações religiosas</span>
+<span class="k">Início de Atividade .</span> <span class="v">22/01/1979</span>
+<span class="k">Município / UF ......</span> <span class="v">Brasília / DF</span></pre>
+            </div>
+            <p class="fonte">Fonte: base pública de CNPJ da Receita Federal, consultada em 03/09/2026</p>
+          </div>
+
+          <p style="margin-top:20px"><strong>O que decorre disso:</strong> a paróquia não tem
+          estatuto nem ata próprios, e qualquer cadastro no Google seria em nome da Mitra
+          Arquidiocesana de Brasília. O pároco não tem alçada para autorizar sozinho — não por
+          hierarquia, mas porque ele não representa a pessoa jurídica que assinaria.</p>
+          <p><strong>E um dado positivo:</strong> a situação cadastral está <strong>ATIVA</strong>.
+          Isso elimina, já verificado, um dos riscos críticos listados no registro de riscos.</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="achado">
+        <div class="achado-topo">
+          <span class="n">ACHADO 02</span>
+          <h3>A Arquidiocese de Brasília já usa Google Workspace</h3>
+          <span class="selo-a bom">Elimina o maior risco</span>
+        </div>
+        <div class="achado-corpo">
+          <p>Os registros MX de um domínio dizem para onde vão os e-mails dele. Os da cúria
+          apontam para os servidores do Google — e são os registros no formato antigo, de cinco
+          entradas <code>ASPMX</code>, usado antes de 2023. Ou seja, <strong>está assim há
+          anos</strong>.</p>
+
+          <div class="prova">
+            <div class="prova-cab">
+              <span class="tag">Consulta DNS</span>
+              <span class="cmd">Resolve-DnsName arquidiocesedebrasilia.org.br -Type MX</span>
+            </div>
+            <div class="prova-corpo">
+<pre><span class="k">Preference  NameExchange</span>
+<span class="v">    1</span>       <span class="g">ASPMX.L.GOOGLE.COM</span>
+<span class="v">    5</span>       <span class="g">ALT2.ASPMX.L.GOOGLE.COM</span>
+<span class="v">   10</span>       <span class="g">ALT3.ASPMX.L.GOOGLE.COM</span>
+<span class="v">   10</span>       <span class="g">ALT4.ASPMX.L.GOOGLE.COM</span>
+
+<span class="k">arqbrasilia.com.br  TXT</span>
+<span class="v">google-site-verification=_tdgZOKbq8QG9hy8pl-jFk5LNzIkJLbMU8r_pB3DrHw</span></pre>
+            </div>
+            <p class="fonte">Fonte: consulta DNS pública, 03/09/2026 · o segundo domínio da cúria também está verificado no Google</p>
+          </div>
+
+          <p style="margin-top:20px"><strong>O que decorre disso:</strong> já existe um ambiente
+          Google Workspace da arquidiocese. Não é preciso criar conta, reunir documentos nem
+          esperar validação. A paróquia entraria como <strong>unidade organizacional</strong>
+          dentro de uma estrutura que já funciona.</p>
+          <p><strong>E o mais importante:</strong> o maior risco do projeto era a solicitação ser
+          recusada por a natureza jurídica "Organização Religiosa" não constar na lista de
+          elegíveis do Google para o Brasil. Como a Mitra já está dentro, <strong>esse risco
+          desapareceu</strong>.</p>
+          <p>O que ainda não se sabe é se a edição usada é a gratuita para organizações sem fins
+          lucrativos ou a paga. Isso não há como descobrir de fora.</p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="achado">
+        <div class="achado-topo">
+          <span class="n">ACHADO 03</span>
+          <h3>O domínio atual da paróquia pertence a uma empresa</h3>
+          <span class="selo-a ruim">Risco ativo hoje</span>
+        </div>
+        <div class="achado-corpo">
+          <p>A paróquia usa hoje um domínio <code>.com.br</code> administrado pela empresa
+          terceirizada que desenvolve o site. A titularidade no Registro.br — informação
+          pública — está <strong>no CNPJ da empresa</strong>, não no da igreja.</p>
+          <p><strong>O que decorre disso:</strong> o endereço público da paróquia é propriedade
+          de uma pessoa jurídica privada. Se a empresa encerrar as atividades, for vendida ou
+          houver desacordo comercial, a igreja perde site e endereço ao mesmo tempo, sem ter a
+          quem recorrer.</p>
+          <p>É exatamente o problema que este projeto existe para resolver — só que aplicado ao
+          ativo mais visível de todos. E, ao contrário dos outros dois achados, este não depende
+          da cúria: registrar um domínio próprio resolve, e custa R$ 40 por ano.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- o que mudou ---------------------------------------------------- -->
+<section class="faixa" id="mudou">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Comparativo</p>
+      <h2>O que mudou no projeto</h2>
+      <p class="lead">O plano original assumia uma paróquia autônoma se cadastrando sozinha.
+      Nenhuma parte dessa premissa se sustentou.</p>
+    </div>
+
+    <div class="mudou rev">
+      <div class="lado antes">
+        <p class="quando">Como estava planejado</p>
+        <h3>Cadastro próprio da paróquia</h3>
+        <ul>
+          <li>Solicitar a conta com o CNPJ da paróquia</li>
+          <li>Reunir estatuto, ata e documentos próprios</li>
+          <li>Aguardar de 2 a 14 dias úteis pela Goodstack</li>
+          <li>Conviver com risco real de recusa por natureza jurídica</li>
+          <li>Bolsa de US$ 10 mil por mês só para a paróquia</li>
+          <li>O pároco aprovava o gasto e o projeto seguia</li>
+        </ul>
+      </div>
+      <div class="lado agora">
+        <p class="quando">Como é de fato</p>
+        <h3>Entrar na estrutura da Arquidiocese</h3>
+        <ul>
+          <li>A conta é da Mitra, e provavelmente já existe</li>
+          <li>Nenhum documento a reunir</li>
+          <li>Nenhuma validação a esperar</li>
+          <li>Sem risco de recusa — a Mitra já está dentro</li>
+          <li>Bolsa é da arquidiocese, dividida entre as paróquias</li>
+          <li>A decisão passa pela cúria; o pároco encaminha</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aviso rev">
+      <h3>O saldo é positivo</h3>
+      <p>Trocou-se uma <strong>incerteza grande</strong> — semanas de espera com chance real de
+      recusa — por uma <strong>conversa</strong>. O e-mail, o Drive e a agenda, que são o núcleo
+      do projeto, continuam integrais, porque são recursos por usuário.</p>
+      <p>A perda concreta é o Ad Grants, que passa a ser compartilhado. Mas ele sempre foi o
+      bônus, nunca o motivo.</p>
+    </div>
+
+    <div class="aviso atencao rev">
+      <h3>Correção de um erro anterior</h3>
+      <p>O guia de cadastro trazia <code>399-9</code> como código de "Organização Religiosa".
+      Está errado: 399-9 é Associação Privada. O código correto, confirmado na consulta acima,
+      é <strong>322-0</strong>. A correção será aplicada aos documentos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- perguntas abertas ---------------------------------------------- -->
+<section class="faixa" id="abertas">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Pendências</p>
+      <h2>O que ainda não sabemos</h2>
+      <p class="lead">Cinco perguntas. Nenhuma se responde por consulta pública — todas dependem
+      de perguntar a alguém.</p>
+    </div>
+
+    <ul class="abertas rev">
+      <li class="aberta">
+        <span class="q">A edição da Arquidiocese é a gratuita para ONGs ou a paga?</span>
+        <p>Define se há custo por usuário ao incluir as contas da paróquia, e se vale propor à
+        cúria solicitar a versão doada.</p>
+        <span class="quem">Perguntar à cúria</span>
+      </li>
+      <li class="aberta">
+        <span class="q">A cúria aceita incluir a paróquia como unidade com administrador local?</span>
+        <p>É o que permite criar e gerenciar as contas das pastorais sem depender da
+        arquidiocese no dia a dia.</p>
+        <span class="quem">Perguntar à cúria</span>
+      </li>
+      <li class="aberta">
+        <span class="q">A paróquia pode usar domínio próprio dentro desse ambiente?</span>
+        <p>O Workspace aceita vários domínios. Sem isso, os endereços seriam
+        <code>@arquidiocesedebrasilia.org.br</code> em vez do nome da paróquia.</p>
+        <span class="quem">Perguntar à cúria</span>
+      </li>
+      <li class="aberta">
+        <span class="q">A paróquia já tem algum e-mail da arquidiocese?</span>
+        <p>A estrutura pode estar disponível há anos sem que ninguém da paróquia saiba.</p>
+        <span class="quem">Perguntar ao pároco</span>
+      </li>
+      <li class="aberta">
+        <span class="q">Existem e-mails no domínio .com.br atual?</span>
+        <p>Se a secretaria já usa endereços nesse domínio, há histórico numa infraestrutura que a
+        paróquia não controla — e um passo a mais de migração.</p>
+        <span class="quem">Perguntar à secretaria</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- cenários -------------------------------------------------------- -->
+<section class="faixa" id="cenarios">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Encaminhamento</p>
+      <h2>Os três cenários possíveis</h2>
+      <p class="lead">A resposta da cúria à primeira pergunta define qual deles é o real.</p>
+    </div>
+
+    <div class="cenarios rev">
+      <div class="cen a">
+        <span class="letra">CENÁRIO A</span>
+        <h3>Já têm a edição para ONGs</h3>
+        <p>Melhor caso. Basta pedir a inclusão do domínio da paróquia como secundário e a
+        delegação de administração da unidade. A configuração começa na semana seguinte.</p>
+        <span class="efeito">Custo para a paróquia: só o domínio, R$ 40 por ano.</span>
+      </div>
+      <div class="cen b">
+        <span class="letra">CENÁRIO B</span>
+        <h3>Têm, mas é a versão paga</h3>
+        <p>Vale propor que a arquidiocese solicite a gratuita. A Mitra é candidata muito mais
+        forte que uma paróquia isolada, e a economia se multiplica por todas as comunidades.</p>
+        <span class="efeito">Projeto maior, benefício para toda a arquidiocese.</span>
+      </div>
+      <div class="cen c">
+        <span class="letra">CENÁRIO C</span>
+        <h3>A cúria não abre nem delega</h3>
+        <p>Aí a paróquia registra o domínio próprio e contrata o Workspace pago por conta,
+        com autonomia total. Cerca de US$ 7 por usuário ao mês.</p>
+        <span class="efeito">Ordem de R$ 230 mensais para 6 contas.</span>
+      </div>
+    </div>
+
+    <div class="aviso rev">
+      <h3>Em qualquer cenário, uma coisa não muda</h3>
+      <p>O domínio deve ser registrado vinculado à paróquia, e não à empresa nem à cúria. É o
+      único ativo que a igreja efetivamente compra, e o que garante que os endereços continuem
+      sendo dela em qualquer desfecho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- próximo passo --------------------------------------------------- -->
+<section class="faixa escuro" id="proximo">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">O próximo passo</p>
+      <h2>Uma conversa resolve o impasse</h2>
+      <p class="lead">Antes de decidir qualquer coisa, é preciso saber qual dos três cenários é
+      o real. E quem tem legitimidade para essa conversa é o <strong>pároco</strong> — não um
+      voluntário. O pedido dele à cúria tem peso que o nosso não teria.</p>
+    </div>
+
+    <div class="cartao-padre rev">
+      <span class="rot">Cartão para o pároco levar à conversa</span>
+      <blockquote>“Nossa paróquia quer organizar os e-mails e a agenda das pastorais. Vi que a
+      Arquidiocese já usa o Google. Queria saber duas coisas: se a nossa conta é a
+      <strong>versão gratuita para instituições sem fins lucrativos</strong> ou a paga; e se dá
+      para <strong>incluir a paróquia lá dentro, com alguém nosso administrando</strong> as
+      contas da comunidade. Temos um voluntário que faz toda a configuração sem custo.”</blockquote>
+
+      <p class="devolta-tit">O que pedir que ele traga de volta</p>
+      <ol class="devolta">
+        <li>Se a edição é a <strong>gratuita para ONGs</strong> ou a paga.</li>
+        <li>Se aceitam <strong>incluir a paróquia</strong> como unidade, com administrador local.</li>
+        <li>O <strong>nome de quem respondeu</strong> — é o que permite a segunda conversa.</li>
+      </ol>
+
+      <p class="porque">Se ele perguntar por que vale a ligação: <b>se for a versão doada, a
+      paróquia paga R$ 40 por ano em vez de cerca de R$ 3.000 — e ainda pode ter acesso aos
+      anúncios.</b></p>
+      <p class="nao-mandar">Não envie junto o restante deste levantamento. Ele é contexto para a
+      decisão da paróquia, não material para a cúria. Quanto menor o pedido, maior a chance de
+      resposta.</p>
+    </div>
+
+    <div class="contato rev">
+      <div class="ct">
+        <span class="rot">Cúria Metropolitana · recepção</span>
+        <span class="v">(61) 3213-3333</span>
+      </div>
+      <div class="ct">
+        <span class="rot">Administração da cúria</span>
+        <span class="v">adm.curia@arquidiocesedebrasilia.org.br</span>
+      </div>
+    </div>
+
+    <div class="perguntar rev" style="--d:120ms">
+      <p class="rot">Se a conversa avançar — o detalhamento técnico</p>
+      <ol>
+        <li>A Arquidiocese usa o Google Workspace na edição <strong>para organizações sem fins
+        lucrativos</strong>, ou na versão paga?</li>
+        <li>É possível incluir uma paróquia como <strong>unidade organizacional</strong> dentro
+        desse ambiente?</li>
+        <li>A paróquia poderia usar <strong>domínio próprio</strong> como domínio secundário, do
+        tipo <code>santateresinhacruzeiro.org.br</code>?</li>
+        <li>A cúria delega <strong>administração restrita</strong> à unidade da paróquia, para
+        criar contas e redefinir senhas localmente?</li>
+        <li>Existe algum procedimento ou responsável de TI na arquidiocese para tratar disso?</li>
+      </ol>
+    </div>
+
+    <div class="adiante rev">
+      <a class="btn btn-fio" href="decisoes.html" style="border-color:rgba(190,222,245,.35);color:var(--azul-vidro)">Ver as decisões</a>
+      <a class="btn btn-fio" href="riscos.html" style="border-color:rgba(190,222,245,.35);color:var(--azul-vidro)">Ver os riscos</a>
+      <button class="btn btn-tinta" type="button" onclick="window.print()" style="background:var(--azul-vidro);color:var(--azul-noite)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-impressora"/></svg>
+        Imprimir levantamento
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <p>Levantamento de 03/09/2026 · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <p><a href="index.html">Proposta</a> · <a href="vantagens.html">Os ganhos</a> · <a href="riscos.html">Riscos</a> · <a href="decisoes.html">Decisões</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var alvos = document.querySelectorAll(".rev");
+  if (semMovimento.matches || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < alvos.length; i++) alvos[i].classList.add("vis");
+  } else {
+    var obs = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("vis"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    for (var j = 0; j < alvos.length; j++) obs.observe(alvos[j]);
+  }
+
+  var btn = document.getElementById("btn-menu");
+  var gaveta = document.getElementById("gaveta");
+  var iconeMenu = document.getElementById("icone-menu");
+  function fecharMenu(){
+    gaveta.removeAttribute("data-aberta");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.setAttribute("href", "#i-menu");
+  }
+  btn.addEventListener("click", function(){
+    if (gaveta.hasAttribute("data-aberta")) { fecharMenu(); return; }
+    gaveta.setAttribute("data-aberta", "");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Fechar menu");
+    iconeMenu.setAttribute("href", "#i-fechar");
+  });
+  gaveta.addEventListener("click", function(e){ if (e.target.tagName === "A") fecharMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecharMenu(); });
+
+  var barra = document.getElementById("progresso");
+  var nav = document.getElementById("nav");
+  var heroi = document.getElementById("topo");
+  function aoRolar(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    barra.style.transform = "scaleX(" + (max > 0 ? d.scrollTop / max : 0) + ")";
+    nav.classList.toggle("no-topo", d.scrollTop < heroi.offsetHeight - 90);
+  }
+  document.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* --- as 16 colunas da Catedral de Brasília ------------------- */
+  var cv = document.getElementById("coluna");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (ctx) {
+    var COLUNAS = 16, TORCAO = 2.15, TAU = Math.PI * 2;
+    var larg = 0, alt = 0, fase = 0, montagem = 0, rodando = false, visivel = true;
+
+    function medir(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = cv.clientWidth; alt = cv.clientHeight;
+      if (!larg || !alt) return;
+      cv.width = Math.round(larg * dpr);
+      cv.height = Math.round(alt * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar(p, f){
+      if (!larg || !alt) return;
+      ctx.clearRect(0, 0, larg, alt);
+      var cx = larg / 2, cy = alt / 2;
+      var r = Math.min(larg, alt) * 0.35;
+      var h = alt * 0.72, ky = 0.24;
+      var torcao = TORCAO * p;
+
+      var luz = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.1);
+      luz.addColorStop(0, "rgba(58,132,201," + (0.28 * p) + ")");
+      luz.addColorStop(0.45, "rgba(31,122,107," + (0.15 * p) + ")");
+      luz.addColorStop(1, "rgba(5,15,33,0)");
+      ctx.fillStyle = luz;
+      ctx.fillRect(0, 0, larg, alt);
+
+      for (var sg = -1; sg <= 1; sg += 2) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + sg * h / 2, r, r * ky, 0, 0, TAU);
+        ctx.strokeStyle = "rgba(190,222,245," + (0.13 * p) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < COLUNAS; i++) {
+        var a = (i / COLUNAS) * TAU + f;
+        var b = a + torcao;
+        var x1 = cx + r * Math.cos(a), y1 = cy + h / 2 + r * ky * Math.sin(a);
+        var x2 = cx + r * Math.cos(b), y2 = cy - h / 2 + r * ky * Math.sin(b);
+        var frente = ((Math.sin(a) + Math.sin(b)) / 2 + 1) / 2;
+        var op = (0.10 + 0.52 * frente) * p;
+
+        var g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, "rgba(40,104,178," + op + ")");
+        g.addColorStop(0.5, "rgba(120,186,224," + op + ")");
+        g.addColorStop(1, "rgba(143,207,192," + (op * 0.85) + ")");
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5 + 7 * frente;
+        ctx.globalAlpha = 0.15;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 0.8 + 1.4 * frente;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function laco(){
+      if (!rodando) return;
+      if (montagem < 1) montagem = Math.min(montagem + 0.011, 1);
+      fase += 0.0011;
+      desenhar(1 - Math.pow(1 - montagem, 3), fase);
+      requestAnimationFrame(laco);
+    }
+    function tocar(){
+      if (rodando || semMovimento.matches || document.hidden || !visivel) return;
+      rodando = true;
+      requestAnimationFrame(laco);
+    }
+    function parar(){ rodando = false; }
+
+    medir();
+    if (semMovimento.matches) { montagem = 1; desenhar(1, 0); } else { tocar(); }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) parar(); else tocar();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entradas){
+        visivel = entradas[0].isIntersecting;
+        if (visivel) tocar(); else parar();
+      }, { threshold: 0 }).observe(cv);
+    }
+
+    var espera;
+    window.addEventListener("resize", function(){
+      clearTimeout(espera);
+      espera = setTimeout(function(){ medir(); if (!rodando) desenhar(1, fase); }, 150);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que Pode Dar Errado</title>
+<meta name="description" content="Registro de riscos do projeto de integração digital da Paróquia Santa Teresinha do Cruzeiro Novo: tudo o que pode fazer a paróquia perder a licença gratuita do Google, o domínio ou a bolsa de anúncios — e como evitar cada caso.">
+<meta name="theme-color" content="#07172F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Que Pode Dar Errado">
+<meta property="og:description" content="Tudo o que pode fazer a paróquia perder o benefício gratuito — e como evitar cada caso.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+/* ==========================================================
+   PARÓQUIA SANTA TERESINHA — REGISTRO DE RISCOS
+   Mesmo sistema de design das demais páginas.
+   ========================================================== */
+:root{
+  --azul:#1B4B8F; --azul-esc:#12365F; --azul-noite:#07172F; --azul-fundo:#050F21;
+  --azul-claro:#8FBEE0; --azul-vidro:#BEDEF5;
+  --verde:#1F7A6B; --verde-claro:#8FCFC0;
+  --ambar:#8A5B10; --ambar-fundo:#FBF3E2; --ambar-fio:#EBDCBE;
+  --alerta:#9A3B2E; --alerta-fundo:#FBEDEA; --alerta-fio:#EFD4CE;
+  --branco:#FFFFFF; --papel:#F6F7F5;
+  --fio:#D3D5D1; --fio-forte:#B4B7B3; --fio-inv:rgba(190,222,245,.2);
+  --tinta:#14171A; --tinta-2:#3B424A; --tinta-3:#6A7178;
+  --gut:clamp(20px,5vw,48px); --maxw:1200px; --nav-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.62 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--azul);color:#fff}
+img,svg,canvas{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"wdth" 112}
+h1{font-size:clamp(2.05rem,1.05rem + 4.7vw,5rem);line-height:.97;letter-spacing:-.036em;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.3rem);line-height:1.06;letter-spacing:-.026em;font-weight:700}
+h3{font-size:1.0625rem;line-height:1.3;letter-spacing:-.008em;font-weight:600;font-variation-settings:"wdth" 106}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--azul)}
+.rotulo{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-3)}
+.lead{font-size:clamp(1.04rem,.96rem + .4vw,1.26rem);line-height:1.52;color:var(--tinta-2)}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.875em;background:var(--branco);border:1px solid var(--fio);padding:2px 6px;overflow-wrap:anywhere}
+
+.env{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.faixa{padding-block:clamp(52px,7vw,100px)}
+.faixa + .faixa{border-top:1px solid var(--fio)}
+.cabeca{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(30px,3.6vw,48px)}
+.cabeca .lead{max-width:60ch}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--azul);color:#fff;padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.heroi :focus-visible,.escuro :focus-visible{outline-color:var(--azul-vidro)}
+
+/* --- navegação ---------------------------------------------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);background:rgba(246,247,245,.93);border-bottom:1px solid var(--fio);transition:background .3s,border-color .3s}
+@supports (backdrop-filter:blur(8px)){.nav{backdrop-filter:blur(12px)}}
+.nav.no-topo{background:rgba(7,23,47,.55);border-bottom-color:rgba(190,222,245,.14)}
+.nav.no-topo .marca,.nav.no-topo .nav-links a{color:rgba(233,242,250,.86)}
+.nav.no-topo .marca svg{color:var(--azul-claro)}
+.nav.no-topo .nav-links a[aria-current=page]{color:#fff;border-color:rgba(190,222,245,.5)}
+.nav-int{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);flex:none;transition:color .3s}
+.marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
+.marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
+.nav-links{display:none;gap:4px}
+@media (min-width:1340px){.nav-links{display:flex}}
+.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 11px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{border-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--azul-claro);transform:scaleX(0);transform-origin:0 50%}
+.hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
+.nav.no-topo .hamb{color:rgba(233,242,250,.9)}
+@media (min-width:1340px){.hamb{display:none}}
+.hamb svg{width:22px;height:22px;stroke-width:1.6}
+.gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
+.gaveta[data-aberta]{display:block}
+.gaveta-int{padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.bloco{border:1px solid var(--fio)}
+.bloco-tit{display:flex;align-items:center;gap:9px;padding:11px 16px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--fio)}
+.bloco-tit svg{width:13px;height:13px;flex:none;stroke-width:2}
+.bloco a{display:flex;align-items:center;gap:11px;padding:14px 16px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.35;border-bottom:1px solid var(--fio)}
+.bloco a:last-child{border-bottom:0}
+.bloco a svg{width:14px;height:14px;flex:none;stroke-width:2}
+.bloco-aqui{background:var(--branco)}
+.bloco-aqui .bloco-tit{background:var(--papel);color:var(--tinta-3)}
+.bloco-aqui .bloco-tit svg,.bloco-aqui a svg{color:var(--tinta-3)}
+.bloco-aqui a{color:var(--tinta-2)}
+.bloco-fora{background:var(--azul-noite);border-color:var(--azul-noite)}
+.bloco-fora .bloco-tit{background:rgba(190,222,245,.09);color:var(--azul-claro);border-bottom-color:rgba(190,222,245,.2)}
+.bloco-fora .bloco-tit svg{color:var(--verde-claro)}
+.bloco-fora a{color:#fff;border-bottom-color:rgba(190,222,245,.16)}
+.bloco-fora a svg{color:var(--verde-claro)}
+.bloco-fora a[aria-current=page]{color:rgba(190,222,245,.45)}
+.bloco-fora a[aria-current=page] svg{color:rgba(190,222,245,.35)}
+
+/* --- herói ---------------------------------------------------- */
+.heroi{position:relative;overflow:hidden;isolation:isolate;background:var(--azul-fundo);color:#fff;min-height:min(70svh,700px);display:flex;align-items:center;padding-top:calc(var(--nav-h) + clamp(40px,5vw,64px));padding-bottom:clamp(40px,5vw,64px)}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(66% 62% at 74% 44%,rgba(27,75,143,.5),transparent 66%),
+  radial-gradient(48% 44% at 82% 66%,rgba(154,59,46,.3),transparent 70%),
+  radial-gradient(88% 70% at 2% 98%,rgba(18,54,95,.6),transparent 72%)}
+.heroi::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-2;background:linear-gradient(to top,var(--azul-fundo),transparent);pointer-events:none}
+#coluna{position:absolute;z-index:-3;pointer-events:none;right:-3%;top:50%;transform:translateY(-50%);width:min(640px,68vw);aspect-ratio:1/1.05}
+@media (max-width:899px){#coluna{right:-30%;opacity:.45}}
+.heroi .env{position:relative;z-index:1}
+.heroi .rotulo{color:var(--azul-claro)}
+.heroi h1{color:#fff;margin-top:16px;max-width:min(100%,14ch);text-shadow:0 2px 40px rgba(5,15,33,.55)}
+.heroi h1 .brilho{background:linear-gradient(96deg,#fff 10%,#F0BDB4 50%,var(--azul-vidro) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi .lead{color:rgba(226,238,248,.8);max-width:58ch;margin-top:20px}
+.meta{display:grid;gap:1px;margin:34px 0 0;padding:0;background:rgba(190,222,245,.2);border:1px solid rgba(190,222,245,.2)}
+@media (min-width:680px){.meta{grid-template-columns:repeat(3,1fr)}}
+.meta > div{background:rgba(7,23,47,.55);padding:20px 22px;min-width:0}
+.meta dt{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro);line-height:1.5}
+.meta dd{margin:9px 0 0;font-family:Archivo,sans-serif;font-weight:700;font-size:1.14rem;color:#fff;letter-spacing:-.022em}
+
+/* --- os três ativos ------------------------------------------- */
+.ativos{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.ativos{grid-template-columns:repeat(3,1fr)}}
+.ativos > *{min-width:0}
+.ativo{background:var(--branco);padding:clamp(24px,2.8vw,32px);display:flex;flex-direction:column;gap:11px}
+.ativo .icone{width:32px;height:32px;color:var(--azul);stroke-width:1.3;margin-bottom:6px}
+.ativo .valor{font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--verde)}
+.ativo p{font-size:.9375rem;color:var(--tinta-2)}
+.ativo .perde{margin-top:6px;padding-top:13px;border-top:1px solid var(--fio);font-size:.875rem;color:var(--alerta);line-height:1.5}
+
+/* --- cartões de risco ------------------------------------------ */
+.riscos{display:flex;flex-direction:column;gap:16px}
+.risco{border:1px solid var(--fio);border-left:4px solid var(--fio-forte);background:var(--branco)}
+.risco-topo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px clamp(18px,2.2vw,26px);border-bottom:1px solid var(--fio)}
+.risco-topo h3{flex:1;min-width:14ch}
+.grau{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.1em;padding:4px 9px;flex:none;white-space:nowrap}
+.campos{display:grid;gap:1px;background:var(--fio)}
+@media (min-width:760px){.campos{grid-template-columns:repeat(3,1fr)}}
+.campos > *{min-width:0}
+.campo{background:var(--branco);padding:clamp(16px,2vw,22px) clamp(18px,2.2vw,26px)}
+.campo dt{font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.1em;color:var(--tinta-3);margin-bottom:8px}
+.campo dd{margin:0;font-size:.9375rem;line-height:1.55;color:var(--tinta-2)}
+.campo.evitar dt{color:var(--verde)}
+.campo.evitar dd{color:var(--tinta)}
+
+.risco.critico{border-left-color:var(--alerta)}
+.risco.critico .risco-topo{background:var(--alerta-fundo);border-bottom-color:var(--alerta-fio)}
+.risco.critico .grau{background:var(--alerta);color:#fff}
+.risco.alto{border-left-color:var(--ambar)}
+.risco.alto .risco-topo{background:var(--ambar-fundo);border-bottom-color:var(--ambar-fio)}
+.risco.alto .grau{background:var(--ambar);color:#fff}
+.risco.medio{border-left-color:var(--azul)}
+.risco.medio .risco-topo{background:#EEF3FA;border-bottom-color:#D8E3F2}
+.risco.medio .grau{background:var(--azul);color:#fff}
+
+/* --- linha do tempo do domínio --------------------------------- */
+.linha{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.linha{grid-template-columns:repeat(4,1fr)}}
+.linha > *{min-width:0}
+.fase{background:var(--branco);padding:22px;border-top:4px solid var(--fio-forte)}
+.fase .dias{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.fase b{display:block;margin-top:9px;font-family:Archivo,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.fase p{margin-top:9px;font-size:.875rem;color:var(--tinta-2);line-height:1.5}
+.fase.f1{border-top-color:var(--verde)}
+.fase.f2{border-top-color:var(--ambar);background:var(--ambar-fundo)}
+.fase.f3{border-top-color:var(--alerta);background:var(--alerta-fundo)}
+.fase.f4{border-top-color:var(--tinta);background:var(--tinta);color:#fff}
+.fase.f4 .dias{color:rgba(255,255,255,.6)}
+.fase.f4 b{color:#fff}
+.fase.f4 p{color:rgba(255,255,255,.75)}
+
+/* --- calendário ------------------------------------------------- */
+.rotina{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.rotina{grid-template-columns:repeat(3,1fr)}}
+.rotina > *{min-width:0}
+.periodo{background:var(--branco);padding:clamp(24px,2.8vw,30px)}
+.periodo .quando{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul)}
+.periodo h3{margin-top:10px}
+.periodo ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.periodo li{display:flex;gap:11px;font-size:.9375rem;color:var(--tinta-2);line-height:1.5}
+.periodo li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;background:var(--azul)}
+
+/* --- avisos ------------------------------------------------------ */
+.aviso{margin:24px 0 0;padding:22px 24px;border-left:3px solid var(--azul);background:var(--branco);border-block:1px solid var(--fio);border-right:1px solid var(--fio)}
+.aviso h3{margin-bottom:8px;color:var(--azul)}
+.aviso p{font-size:.9375rem;color:var(--tinta-2)}
+.aviso p + p{margin-top:.7em}
+.aviso.critico{border-left-color:var(--alerta);background:var(--alerta-fundo);border-block-color:var(--alerta-fio);border-right-color:var(--alerta-fio)}
+.aviso.critico h3{color:var(--alerta)}
+.aviso.bom{border-left-color:var(--verde);background:rgba(31,122,107,.06);border-block-color:rgba(31,122,107,.2);border-right-color:rgba(31,122,107,.2)}
+.aviso.bom h3{color:var(--verde)}
+
+/* --- plano B ------------------------------------------------------ */
+.escuro{background:var(--azul-noite);color:#fff;position:relative;overflow:hidden}
+.escuro::before{content:"";position:absolute;inset:0;background:radial-gradient(66% 70% at 80% 18%,rgba(27,75,143,.4),transparent 64%)}
+.escuro .env{position:relative}
+.escuro h2{color:#fff}
+.escuro .rotulo{color:var(--azul-claro)}
+.escuro .lead{color:rgba(233,242,250,.76)}
+.saidas{display:grid;gap:1px;background:rgba(190,222,245,.18);border:1px solid rgba(190,222,245,.18);margin-top:clamp(28px,3.2vw,42px)}
+@media (min-width:760px){.saidas{grid-template-columns:repeat(3,1fr)}}
+.saidas > *{min-width:0}
+.saida{background:var(--azul-noite);padding:clamp(22px,2.6vw,30px)}
+.saida .n{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;color:var(--azul-claro);letter-spacing:.1em}
+.saida h3{color:#fff;margin-top:11px}
+.saida p{margin-top:10px;font-size:.9375rem;color:rgba(226,238,248,.7);line-height:1.55}
+
+.adiante{margin-top:clamp(40px,5vw,64px);padding-top:clamp(26px,3vw,34px);border-top:1px solid var(--fio);display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;padding:15px 24px;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:1.7}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--azul)}
+.btn-fio{border-color:var(--fio-forte);color:var(--tinta)}
+.btn-fio:hover{border-color:var(--tinta);background:var(--branco)}
+.rodape{background:var(--tinta);color:rgba(255,255,255,.6);padding-block:32px;font-size:.8125rem}
+.rodape-int{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.rodape a{color:rgba(190,222,245,.85)}
+
+.js .rev{opacity:0;transform:translateY(20px)}
+.js .rev.vis{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.16,.7,.2,1),transform .75s cubic-bezier(.16,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}}
+
+@media print{
+  @page{margin:15mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;overflow:visible}
+  .nav,.gaveta,.adiante,.pular,#coluna{display:none !important}
+  .js .rev,.rev{opacity:1 !important;transform:none !important}
+  .heroi{background:#fff !important;color:#000;min-height:0;display:block;padding:0 0 10mm;border-bottom:1.5pt solid #000}
+  .heroi::before,.heroi::after,.escuro::before{display:none}
+  .heroi h1,.escuro h2{color:#000}
+  .heroi h1 .brilho{color:#000;-webkit-text-fill-color:#000;background:none}
+  .heroi .lead,.escuro .lead{color:#333}
+  .heroi .rotulo,.meta dt,.escuro .rotulo{color:#555 !important}
+  .meta{background:none;border:0;gap:4mm}
+  .meta > div{background:none;border:.5pt solid #999;padding:8pt}
+  .meta dd{color:#000}
+  .escuro,.saida,.fase.f4{background:#fff !important;color:#000 !important;border:.5pt solid #999}
+  .saidas{background:none;border:0;gap:4mm}
+  .saida .n,.saida h3,.saida p,.fase.f4 .dias,.fase.f4 b,.fase.f4 p{color:#000 !important}
+  .faixa{padding-block:9mm}
+  .risco,.fase,.periodo,.ativo,.aviso{break-inside:avoid}
+  .campos,.linha,.rotina,.ativos{background:none;gap:0;border:0}
+  .campo,.fase,.periodo,.ativo{border:.5pt solid #ccc}
+  .risco{border:.5pt solid #666;border-left:2pt solid #000}
+  .grau{border:.5pt solid #000;background:none !important;color:#000 !important}
+  h2,h3{break-after:avoid}
+  .rodape{background:#fff;color:#000;border-top:1pt solid #000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<a class="pular" href="#ativos">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path d="M4 22V10a8 8 0 0 1 16 0v12"/><path d="M12 2v20M4 22h16M4 14h16"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.4 21.2 19.4H2.8L12 3.4Z"/><path d="M12 9.6v4.2M12 16.9v.1"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2"/><path d="M12.2 12H21M18 12v3.2M15 12v2.4"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.2 2.3 3.4 5.4 3.4 8.6S14.2 18.3 12 20.6c-2.2-2.3-3.4-5.4-3.4-8.6S9.8 5.7 12 3.4Z"/></symbol>
+  <symbol id="i-alcance" viewBox="0 0 24 24"><path d="M4 10v4a1.6 1.6 0 0 0 1.6 1.6h1.6l1.3 4.5a1 1 0 0 0 1 .7h.6a1 1 0 0 0 1-1.2l-1-4h1.1l7.2 3.3a.9.9 0 0 0 1.3-.8V5.9a.9.9 0 0 0-1.3-.8L12.2 8.4H5.6A1.6 1.6 0 0 0 4 10Z"/></symbol>
+  <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9.5V3.5h10v6M7 18H5.2A1.2 1.2 0 0 1 4 16.8v-5.1A1.2 1.2 0 0 1 5.2 10.5h13.6a1.2 1.2 0 0 1 1.2 1.2v5.1a1.2 1.2 0 0 1-1.2 1.2H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></symbol>
+</defs></svg>
+
+<nav class="nav no-topo" id="nav">
+  <div class="env nav-int">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arco"/></svg>
+      <b>Integração Digital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Proposta</a>
+      <a href="vantagens.html">Os ganhos</a>
+      <a href="riscos.html" aria-current="page">Os riscos</a>
+      <a href="descobertas.html">Descobertas</a>
+      <a href="decisoes.html">Decisões</a> · <a href="descobertas.html">Descobertas</a>
+      <a href="cadastro.html">Cadastro</a>
+      <a href="configuracao.html">Configuração</a>
+    </div>
+    <button class="hamb" id="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu" id="icone-menu"/></svg>
+    </button>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</nav>
+<div class="gaveta" id="gaveta">
+  <div class="env gaveta-int">
+    <nav class="bloco bloco-aqui" aria-label="Seções desta página">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+        Nesta página
+      </p>
+      <a href="#ativos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O que está em jogo</a>
+      <a href="#criticos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Riscos que derrubam tudo</a>
+      <a href="#dominio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Linha do tempo do domínio</a>
+      <a href="#licenca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Riscos da licença gratuita</a>
+      <a href="#anuncios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Riscos da bolsa de anúncios</a>
+      <a href="#rotina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Calendário de manutenção</a>
+      <a href="#plano-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Se perdermos, e daí?</a>
+    </nav>
+    <nav class="bloco bloco-fora" aria-label="Outras páginas do projeto">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        Ir para outra página
+      </p>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>01 · Proposta</a>
+      <a href="vantagens.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os ganhos da paróquia</a>
+      <a href="riscos.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os riscos (você está aqui)</a>
+      <a href="decisoes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Decisões e providências</a>
+      <a href="descobertas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>O que descobrimos</a>
+      <a href="cadastro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>02 · Guia de cadastro</a>
+      <a href="configuracao.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>03 · Guia de configuração</a>
+    </nav>
+  </div>
+</div>
+
+<header class="heroi" id="topo">
+  <canvas id="coluna" aria-hidden="true"></canvas>
+  <div class="env">
+    <p class="rotulo rev">Registro de riscos · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <h1 class="rev" style="--d:80ms">O que pode <span class="brilho">dar errado</span>.</h1>
+    <p class="lead rev" style="--d:170ms">O benefício é doado, mas não é incondicional nem
+    permanente. Esta página lista tudo o que pode fazer a paróquia perder a licença, o domínio
+    ou a bolsa de anúncios — e o que fazer para que isso não aconteça.</p>
+    <dl class="meta rev" style="--d:260ms">
+      <div><dt>Riscos mapeados</dt><dd>16</dd></div>
+      <div><dt>Que derrubam tudo</dt><dd>5</dd></div>
+      <div><dt>Manutenção necessária</dt><dd>~20 min / mês</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- o que está em jogo ------------------------------------------- -->
+<section class="faixa" id="ativos">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Antes de tudo</p>
+      <h2>São três coisas diferentes, e cada uma se perde de um jeito</h2>
+      <p class="lead">Confundir os três é a origem de quase todo mal-entendido. A licença, o
+      domínio e a bolsa de anúncios têm donos, regras e prazos separados.</p>
+    </div>
+
+    <div class="ativos rev">
+      <article class="ativo">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chave"/></svg>
+        <h3>A licença do Workspace</h3>
+        <p class="valor">Doada pelo Google · R$ 0</p>
+        <p>É a permissão de usar Gmail, Drive, Agenda e Meet com o nome da paróquia. Pertence ao
+        Google, que a concede enquanto a instituição continuar qualificada.</p>
+        <p class="perde">Perde-se por deixar de ser elegível ou por violar as regras do programa.</p>
+      </article>
+      <article class="ativo">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globo"/></svg>
+        <h3>O domínio .org.br</h3>
+        <p class="valor">Da paróquia · R$ 40 por ano</p>
+        <p>É o endereço. Pertence de fato à paróquia, registrado no CNPJ dela junto ao
+        Registro.br. É o único item que a igreja compra.</p>
+        <p class="perde">Perde-se por não pagar a renovação — e é o mais fácil de perder.</p>
+      </article>
+      <article class="ativo">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-alcance"/></svg>
+        <h3>A bolsa Ad Grants</h3>
+        <p class="valor">Doada pelo Google · US$ 10 mil/mês</p>
+        <p>É crédito para anúncios de busca. Depende da licença, mas tem regras próprias e bem
+        mais exigentes de desempenho e manutenção.</p>
+        <p class="perde">Perde-se por desempenho fraco ou por simplesmente ficar sem cuidado.</p>
+      </article>
+    </div>
+
+    <div class="aviso critico rev">
+      <h3>A regra mais dura do programa: suspensão automática, sem aviso</h3>
+      <p>A documentação do Google é explícita — qualquer conta que viole as políticas do programa
+      está sujeita a <strong>suspensão automática, sem aviso prévio</strong>. E o Google se
+      reserva o direito de conceder ou recusar a participação de uma organização
+      <strong>a qualquer momento e por qualquer motivo</strong>, além de alterar as regras de
+      qualificação.</p>
+      <p>Traduzindo para o conselho: isto não é um contrato com garantias. É uma doação
+      revogável. Por isso a paróquia precisa manter o domínio no próprio nome — ele é a única
+      peça que continua sendo dela em qualquer cenário.</p>
+    </div>
+  </div>
+</section>
+
+<!-- riscos críticos ---------------------------------------------- -->
+<section class="faixa" id="criticos">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Gravidade máxima</p>
+      <h2>Cinco riscos que derrubam tudo de uma vez</h2>
+      <p class="lead">Se qualquer um destes acontecer, a paróquia perde e-mail, arquivos e
+      anúncios ao mesmo tempo. Todos são evitáveis com uma decisão tomada agora.</p>
+    </div>
+
+    <div class="riscos rev">
+
+      <article class="risco critico">
+        <div class="risco-topo">
+          <span class="grau">Crítico</span>
+          <h3>O domínio vencer no Registro.br</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Ninguém lembra de renovar. O aviso vai
+          para um e-mail que ninguém acompanha mais, ou para o endereço de um coordenador que já
+          saiu da função.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Todos os e-mails da paróquia param de
+          funcionar de uma vez. Mensagens enviadas passam a voltar. Depois de 90 dias congelado,
+          qualquer pessoa pode registrar o nome da igreja.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Contratar 5 anos de uma vez, colocar
+          o vencimento na agenda da secretaria com dois lembretes, e usar como contato um e-mail
+          institucional que sobrevive a trocas.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco critico">
+        <div class="risco-topo">
+          <span class="grau">Crítico</span>
+          <h3>Registrar o domínio no CPF de uma pessoa</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>O voluntário que faz o cadastro usa a
+          própria conta do Registro.br por comodidade, “só para agilizar”. Fica assim para
+          sempre.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>O endereço da igreja passa a ser
+          propriedade de um particular. Se essa pessoa se afastar, adoecer ou tiver um
+          desentendimento com a paróquia, a igreja fica refém.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Criar a conta do Registro.br com o
+          <strong>CNPJ da paróquia como titular</strong>, desde o primeiro minuto. Transferir
+          depois é burocrático e depende da boa vontade do titular.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco critico">
+        <div class="risco-topo">
+          <span class="grau">Crítico</span>
+          <h3>Domínio e site concentrados em um terceiro</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>A paróquia contrata uma empresa para
+          cuidar do site e, por praticidade, o domínio é registrado no CNPJ do fornecedor. Ou um
+          voluntário faz tudo e hospeda na conta pessoal dele. Ninguém questiona, porque
+          funciona.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>O endereço público da igreja deixa de ser
+          dela. Se a empresa encerrar as atividades, for vendida ou houver desacordo comercial,
+          a paróquia perde site e endereço ao mesmo tempo — e não tem a quem recorrer, porque
+          juridicamente o dono é o outro.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Domínio sempre no <strong>CNPJ da
+          paróquia</strong>. O fornecedor continua administrando a parte técnica normalmente —
+          muda só a titularidade. É prática padrão de mercado e nenhum fornecedor sério se
+          recusa.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco critico">
+        <div class="risco-topo">
+          <span class="grau">Crítico</span>
+          <h3>Perder o acesso de administrador</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Existe um único superadministrador. A
+          pessoa troca de celular, perde o aparelho com a verificação em duas etapas, ou
+          simplesmente esquece a senha — e não há códigos de backup guardados.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Ninguém consegue criar contas, redefinir
+          senhas ou liberar acesso a pastas. Recuperar exige comprovar a posse do domínio no DNS,
+          o que pode levar semanas.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Ter <strong>dois</strong>
+          superadministradores desde o início, guardar os códigos de backup impressos junto dos
+          documentos da paróquia, e usar telefone de recuperação institucional.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco critico">
+        <div class="risco-topo">
+          <span class="grau">Crítico</span>
+          <h3>O CNPJ da paróquia ficar irregular</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Falta de entrega de declarações acessórias
+          deixa a situação cadastral suspensa ou inapta na Receita Federal. É comum em
+          instituições pequenas, e passa despercebido por meses.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>A qualificação junto ao Google depende do
+          reconhecimento legal como entidade sem fins lucrativos. Perdido o status, a conta fica
+          sujeita a suspensão.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Conferir a situação cadastral no
+          Cartão CNPJ uma vez por ano, na mesma ocasião em que se revisa o vencimento do domínio.
+          Manter contador ciente do vínculo com o programa.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+
+    <div class="aviso critico rev">
+      <h3>Como conferir hoje, em dois minutos, de quem é o domínio da paróquia</h3>
+      <p>Domínios <code>.com.br</code> e <code>.org.br</code> são registrados no mesmo órgão, o
+      <strong>Registro.br</strong>, e a titularidade é informação <strong>pública</strong>.
+      Qualquer pessoa consulta, de graça, na ferramenta de WHOIS do próprio Registro.br.</p>
+      <p>A consulta mostra três coisas que decidem tudo: <strong>quem é o titular</strong> (nome
+      e CNPJ), a <strong>data de vencimento</strong> e os servidores de DNS. Se o titular não for
+      o CNPJ da paróquia, o risco acima não é hipótese — já está acontecendo, e o endereço público
+      da igreja pertence a outra pessoa jurídica.</p>
+      <p>Vale fazer essa consulta <strong>antes</strong> de levar a proposta ao conselho. Se o
+      domínio atual já estiver no nome da paróquia, basta recuperar o acesso à conta e não há
+      custo nenhum. Se estiver no nome de terceiro, o registro de um domínio próprio deixa de ser
+      modernização e passa a ser recuperação de patrimônio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- linha do tempo do domínio ------------------------------------ -->
+<section class="faixa" id="dominio">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Detalhamento</p>
+      <h2>O que acontece, dia a dia, se o domínio vencer</h2>
+      <p class="lead">Este é o risco mais provável de todos, porque depende só de alguém lembrar
+      de pagar. Vale conhecer os prazos exatos.</p>
+    </div>
+
+    <ol class="linha rev">
+      <li class="fase f1">
+        <span class="dias">Dia 0</span>
+        <b>Vencimento</b>
+        <p>A data de renovação chega. Nada acontece ainda: e-mail e site continuam
+        funcionando normalmente.</p>
+      </li>
+      <li class="fase f2">
+        <span class="dias">Até 14 dias</span>
+        <b>Expirado</b>
+        <p>O domínio fica marcado como expirado, mas <strong>continua no ar</strong>. É a janela
+        de segurança: pagando aqui, ninguém na paróquia percebe que houve atraso.</p>
+      </li>
+      <li class="fase f3">
+        <span class="dias">Até 90 dias</span>
+        <b>Congelado</b>
+        <p>O domínio <strong>sai do ar</strong>. Todos os e-mails param, mensagens enviadas
+        voltam com erro. Ainda é possível renovar e recuperar tudo, mas o prejuízo de imagem já
+        aconteceu.</p>
+      </li>
+      <li class="fase f4">
+        <span class="dias">Após 90 dias</span>
+        <b>Liberado</b>
+        <p>Entra em processo de liberação e fica disponível para qualquer pessoa registrar. O
+        nome da paróquia pode ser tomado por terceiros. Não há volta.</p>
+      </li>
+    </ol>
+
+    <div class="aviso bom rev">
+      <h3>Por que a recomendação é contratar 5 anos</h3>
+      <p>Não é só a economia de R$ 16,00. São <strong>quatro renovações a menos</strong> que
+      dependem de alguém lembrar — e cada renovação esquecida é a chance de a paróquia perder o
+      próprio endereço para sempre. O plano de 5 anos compra tranquilidade, não desconto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- riscos da licença -------------------------------------------- -->
+<section class="faixa" id="licenca">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Gravidade alta</p>
+      <h2>Riscos para a licença e para a continuidade</h2>
+      <p class="lead">Aqui a paróquia não perde o domínio nem os arquivos, mas perde a doação —
+      e passaria a ter que pagar pelo sistema — ou perde a capacidade de manter o que foi
+      construído.</p>
+    </div>
+
+    <div class="riscos rev">
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>Não responder a um pedido de revalidação</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>O Google ou a Goodstack pedem novos
+          documentos para reconfirmar a instituição. O e-mail cai na caixa de promoções ou chega
+          para alguém que já não acompanha, e o prazo passa.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>A conta é suspensa por não atender aos
+          critérios de qualificação. Reativar exige refazer o processo inteiro, do zero.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Usar sempre um endereço institucional
+          como contato do programa, e manter no Drive a pasta com CNPJ, estatuto e ata prontos
+          para reenvio imediato.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>Perder o título que garante a elegibilidade</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>O título de utilidade pública, CEBAS ou
+          OSCIP tem prazo e exige renovação periódica com prestação de contas. Vencido e não
+          renovado, a base da qualificação cai.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>A licença gratuita, já que as diretrizes
+          do Google para o Brasil se apoiam justamente nessas designações.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Anotar a validade do título junto com
+          a do domínio, no mesmo lembrete anual. Se a paróquia opera sob o CNPJ da mitra,
+          confirmar com a cúria quem cuida dessa renovação.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>Usar as contas para fins comerciais</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Alguém usa o e-mail da paróquia para
+          revender produtos, hospedar a atividade de uma empresa familiar, ou cede uma conta a
+          quem não trabalha na igreja.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Configura declaração falsa e uso fora do
+          objeto do programa — motivo direto de suspensão, sem aviso.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Deixar claro por escrito, ao entregar
+          cada conta, que ela é da paróquia e para uso pastoral. Contas de pessoas que deixam a
+          função são suspensas, nunca repassadas informalmente.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>Uma conta ser invadida e usada para golpe</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Senha fraca ou reaproveitada, sem
+          verificação em duas etapas. O invasor dispara pedidos falsos de doação para toda a
+          lista de fiéis, usando o endereço legítimo da igreja.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Abuso da rede é motivo de suspensão. E o
+          dano maior não é técnico: é a confiança da comunidade, que não se recupera com
+          backup.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Verificação em duas etapas
+          obrigatória para todos, nunca usar a conta <code>admin@</code> no dia a dia, e alertas
+          de atividade suspeita ligados desde o primeiro dia.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>O site depender de uma única pessoa</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Um voluntário constrói o site sozinho, no
+          repositório e na conta de hospedagem dele. Enquanto ele está por perto, tudo funciona —
+          e justamente por isso ninguém se preocupa.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Quando ele se afasta, o site vira uma
+          caixa-preta: ninguém publica, ninguém corrige horário, ninguém tem o código. Site
+          desatualizado ainda derruba o Ad Grants por baixa qualidade.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Repositório e hospedagem em conta
+          <strong>institucional da paróquia, com dois responsáveis</strong>. E conteúdo — horários,
+          avisos, fotos — editável pela secretaria sem programador, direto no Agenda e no
+          Drive.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco alto">
+        <div class="risco-topo">
+          <span class="grau">Alto</span>
+          <h3>O Google mudar as regras do programa</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Está previsto nos próprios termos: o
+          Google pode complementar ou corrigir as regras de qualificação quando quiser. Já houve
+          mudanças de parceiro de validação e de recursos incluídos.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Pode ser desde um recurso específico até
+          a gratuidade inteira. Não é um risco que a paróquia controla.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Não dá para evitar — dá para se
+          preparar. Manter o domínio no CNPJ da paróquia garante que, em qualquer cenário, os
+          endereços continuam sendo da igreja e migram para outro provedor.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- riscos do Ad Grants ------------------------------------------ -->
+<section class="faixa" id="anuncios">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Gravidade média</p>
+      <h2>Riscos que derrubam só a bolsa de anúncios</h2>
+      <p class="lead">A bolsa é a parte mais frágil do conjunto, e a que mais exige atenção
+      contínua. Perdê-la não afeta e-mail nem arquivos.</p>
+    </div>
+
+    <div class="riscos rev">
+
+      <article class="risco medio">
+        <div class="risco-topo">
+          <span class="grau">Médio</span>
+          <h3>Taxa de cliques abaixo de 5% ao mês</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Palavras-chave amplas demais. Anunciar
+          para “igreja” gera milhares de exibições e quase nenhum clique, e a média despenca.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Dois meses seguidos abaixo de 5% e a
+          conta é suspensa. Reativar dá mais trabalho do que ter mantido.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Menos palavras-chave e mais
+          específicas. “Horário de missa Cruzeiro Novo” rende muito melhor do que “igreja
+          católica”. Revisar e pausar o que estiver fraco, todo mês.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco medio">
+        <div class="risco-topo">
+          <span class="grau">Médio</span>
+          <h3>Abandonar a conta</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>O voluntário que montou as campanhas se
+          afasta e ninguém assume. O programa exige acesso pelo menos uma vez por mês, alguma
+          alteração a cada 90 dias e resposta à pesquisa anual.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Suspensão por inatividade — o motivo mais
+          comum de perda da bolsa entre organizações pequenas.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Definir um responsável
+          <strong>com nome e sobrenome</strong> e um substituto. Sem isso, a recomendação honesta
+          é nem ativar a bolsa.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco medio">
+        <div class="risco-topo">
+          <span class="grau">Médio</span>
+          <h3>O site sair do ar ou ficar desatualizado</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>A hospedagem vence, o certificado HTTPS
+          expira, ou o site passa meses com horário de missa errado e avisos de eventos que já
+          passaram.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>A bolsa é reprovada por “experiência de
+          baixa qualidade”. O site é o principal motivo de recusa no programa.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Decidir qual endereço é o site
+          oficial antes de solicitar a bolsa, manter HTTPS válido e revisar horários e eventos
+          junto com a manutenção mensal dos anúncios.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco medio">
+        <div class="risco-topo">
+          <span class="grau">Médio</span>
+          <h3>Anunciar fora da missão da paróquia</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Usar a bolsa para divulgar um bazar com
+          fins comerciais, o serviço de um terceiro, ou colocar anúncios de outras empresas no
+          site da igreja.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Violação de política do Ad Grants, com
+          suspensão da bolsa e risco de contaminar a avaliação geral da organização.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Restringir as campanhas ao que é
+          atividade própria: missas, sacramentos, catequese, pastoral social e eventos da
+          comunidade.</dd></div>
+        </dl>
+      </article>
+
+      <article class="risco medio">
+        <div class="risco-topo">
+          <span class="grau">Médio</span>
+          <h3>Estourar o armazenamento</h3>
+        </div>
+        <dl class="campos">
+          <div class="campo"><dt>Como acontece</dt><dd>Fotos e vídeos das festas, em alta
+          resolução, salvos sem critério por vários anos e por várias pastorais ao mesmo
+          tempo.</dd></div>
+          <div class="campo"><dt>O que se perde</dt><dd>Com o espaço esgotado, as contas param de
+          receber e-mails e ninguém consegue salvar arquivos novos.</dd></div>
+          <div class="campo evitar"><dt>Como evitar</dt><dd>Combinar um lugar só para vídeos
+          longos, revisar o consumo na revisão anual e arquivar o que já passou para a pasta de
+          Arquivo Histórico.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+
+    <div class="aviso rev">
+      <h3>Sobre dados de fiéis: a responsabilidade continua sendo da paróquia</h3>
+      <p>As pastas de Dízimo e do Conselho guardam nome, contato e informação financeira de
+      pessoas. A LGPD se aplica à igreja como a qualquer instituição — o Google fornece a
+      ferramenta, mas quem responde pelo uso é a paróquia.</p>
+      <p>Na prática, isso significa: acesso restrito de verdade, nada de planilha de dizimistas
+      circulando por WhatsApp, e remoção do acesso assim que alguém deixa a função.</p>
+    </div>
+  </div>
+</section>
+
+<!-- calendário --------------------------------------------------- -->
+<section class="faixa" id="rotina">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">A prevenção inteira</p>
+      <h2>O calendário que evita quase todos esses riscos</h2>
+      <p class="lead">Praticamente tudo nesta página se evita com três rotinas. Somadas, dão
+      cerca de vinte minutos por mês.</p>
+    </div>
+
+    <div class="rotina rev">
+      <div class="periodo">
+        <span class="quando">Todo mês</span>
+        <h3>Cerca de 20 minutos</h3>
+        <ul>
+          <li>Entrar na conta do Ad Grants — só o acesso já cumpre a regra.</li>
+          <li>Conferir a taxa de cliques e pausar o que estiver abaixo de 5%.</li>
+          <li>Adicionar palavras-chave negativas para buscas irrelevantes.</li>
+          <li>Abrir o e-mail institucional de contato do programa, inclusive spam.</li>
+        </ul>
+      </div>
+      <div class="periodo">
+        <span class="quando">A cada três meses</span>
+        <h3>Cerca de 15 minutos</h3>
+        <ul>
+          <li>Fazer alguma alteração real nas campanhas — o programa exige a cada 90 dias.</li>
+          <li>Revisar quem tem acesso a cada drive restrito e remover quem saiu.</li>
+          <li>Conferir a lista de aplicativos de terceiros com acesso às contas.</li>
+          <li>Checar se o site está no ar, com HTTPS válido e horários corretos.</li>
+        </ul>
+      </div>
+      <div class="periodo">
+        <span class="quando">Uma vez por ano</span>
+        <h3>Cerca de 40 minutos</h3>
+        <ul>
+          <li>Conferir a data de vencimento do domínio no Registro.br.</li>
+          <li>Emitir o Cartão CNPJ e verificar a situação cadastral na Receita.</li>
+          <li>Checar a validade do título de utilidade pública, CEBAS ou OSCIP.</li>
+          <li>Confirmar que os dois superadministradores continuam ativos e acessíveis.</li>
+          <li>Conferir o consumo de armazenamento e arquivar o que já passou.</li>
+          <li>Responder à pesquisa anual do Google quando ela chegar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aviso bom rev">
+      <h3>Quem faz isso?</h3>
+      <p>A rotina mensal e trimestral cabe ao voluntário responsável pela parte técnica. A
+      revisão anual deve ser da <strong>secretaria</strong>, não de um voluntário — porque a
+      secretaria permanece, e voluntários vão e vêm. Colocar a data no calendário paroquial
+      resolve metade do problema.</p>
+    </div>
+  </div>
+</section>
+
+<!-- plano B ------------------------------------------------------ -->
+<section class="faixa escuro" id="plano-b">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Se acontecer o pior</p>
+      <h2>E se a paróquia perder o benefício?</h2>
+      <p class="lead">Vale o conselho saber disso antes de aprovar: mesmo no pior cenário, nada
+      do que foi construído é jogado fora.</p>
+    </div>
+
+    <div class="saidas rev">
+      <div class="saida">
+        <span class="n">SAÍDA 01</span>
+        <h3>Pagar pelo sistema</h3>
+        <p>O mesmo Google Workspace continua disponível na versão paga, a partir de cerca de
+        US$ 7 por usuário ao mês. Para uma secretaria com 3 a 5 contas, algo em torno de R$ 130 a
+        R$ 220 mensais. Nada precisa ser migrado: é só passar a pagar.</p>
+      </div>
+      <div class="saida">
+        <span class="n">SAÍDA 02</span>
+        <h3>Levar o domínio para outro provedor</h3>
+        <p>Como o domínio é da paróquia, os endereços podem ser apontados para qualquer outro
+        serviço de e-mail, inclusive opções bem mais baratas. Os endereços continuam os mesmos e
+        ninguém precisa ser avisado da mudança.</p>
+      </div>
+      <div class="saida">
+        <span class="n">SAÍDA 03</span>
+        <h3>Recorrer à mitra</h3>
+        <p>Se a Mitra Arquidiocesana de Brasília tiver conta própria no programa, a paróquia pode
+        entrar como unidade dela. Vale confirmar isso já no cadastro — pode inclusive tornar todo
+        o processo mais simples desde o começo.</p>
+      </div>
+    </div>
+
+    <div class="aviso rev" style="background:rgba(190,222,245,.08);border-color:rgba(190,222,245,.2);border-left-color:var(--azul-claro);margin-top:clamp(28px,3.2vw,40px)">
+      <h3 style="color:var(--azul-vidro)">O que nunca se perde</h3>
+      <p style="color:rgba(226,238,248,.8)">A organização das pastas, o padrão de endereços, o
+      procedimento de troca de coordenação e o hábito de guardar as coisas no lugar da paróquia
+      em vez do computador de alguém. Isso vale independentemente de quem hospeda o e-mail — e é,
+      no fim, o verdadeiro ganho da proposta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="env">
+    <div class="adiante" style="margin-top:0;border-top:0;padding-top:0">
+      <a class="btn btn-fio" href="index.html">Voltar à proposta</a>
+      <a class="btn btn-fio" href="vantagens.html">Ver os ganhos</a>
+      <button class="btn btn-tinta" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-impressora"/></svg>
+        Imprimir esta página
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <p>Registro de riscos · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <p><a href="index.html">Proposta</a> · <a href="vantagens.html">Os ganhos</a> · <a href="decisoes.html">Decisões</a> · <a href="cadastro.html">Cadastro</a> · <a href="configuracao.html">Configuração</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var alvos = document.querySelectorAll(".rev");
+  if (semMovimento.matches || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < alvos.length; i++) alvos[i].classList.add("vis");
+  } else {
+    var obs = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("vis"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    for (var j = 0; j < alvos.length; j++) obs.observe(alvos[j]);
+  }
+
+  var btn = document.getElementById("btn-menu");
+  var gaveta = document.getElementById("gaveta");
+  var iconeMenu = document.getElementById("icone-menu");
+  function fecharMenu(){
+    gaveta.removeAttribute("data-aberta");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.setAttribute("href", "#i-menu");
+  }
+  btn.addEventListener("click", function(){
+    if (gaveta.hasAttribute("data-aberta")) { fecharMenu(); return; }
+    gaveta.setAttribute("data-aberta", "");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Fechar menu");
+    iconeMenu.setAttribute("href", "#i-fechar");
+  });
+  gaveta.addEventListener("click", function(e){ if (e.target.tagName === "A") fecharMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecharMenu(); });
+
+  var barra = document.getElementById("progresso");
+  var nav = document.getElementById("nav");
+  var heroi = document.getElementById("topo");
+  function aoRolar(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    barra.style.transform = "scaleX(" + (max > 0 ? d.scrollTop / max : 0) + ")";
+    nav.classList.toggle("no-topo", d.scrollTop < heroi.offsetHeight - 90);
+  }
+  document.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* --- as 16 colunas da Catedral de Brasília ------------------- */
+  var cv = document.getElementById("coluna");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (ctx) {
+    var COLUNAS = 16, TORCAO = 2.15, TAU = Math.PI * 2;
+    var larg = 0, alt = 0, fase = 0, montagem = 0, rodando = false, visivel = true;
+
+    function medir(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = cv.clientWidth; alt = cv.clientHeight;
+      if (!larg || !alt) return;
+      cv.width = Math.round(larg * dpr);
+      cv.height = Math.round(alt * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar(p, f){
+      if (!larg || !alt) return;
+      ctx.clearRect(0, 0, larg, alt);
+      var cx = larg / 2, cy = alt / 2;
+      var r = Math.min(larg, alt) * 0.35;
+      var h = alt * 0.72, ky = 0.24;
+      var torcao = TORCAO * p;
+
+      var luz = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.1);
+      luz.addColorStop(0, "rgba(58,132,201," + (0.28 * p) + ")");
+      luz.addColorStop(0.45, "rgba(154,59,46," + (0.12 * p) + ")");
+      luz.addColorStop(1, "rgba(5,15,33,0)");
+      ctx.fillStyle = luz;
+      ctx.fillRect(0, 0, larg, alt);
+
+      for (var sg = -1; sg <= 1; sg += 2) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + sg * h / 2, r, r * ky, 0, 0, TAU);
+        ctx.strokeStyle = "rgba(190,222,245," + (0.13 * p) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < COLUNAS; i++) {
+        var a = (i / COLUNAS) * TAU + f;
+        var b = a + torcao;
+        var x1 = cx + r * Math.cos(a), y1 = cy + h / 2 + r * ky * Math.sin(a);
+        var x2 = cx + r * Math.cos(b), y2 = cy - h / 2 + r * ky * Math.sin(b);
+        var frente = ((Math.sin(a) + Math.sin(b)) / 2 + 1) / 2;
+        var op = (0.10 + 0.52 * frente) * p;
+
+        var g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, "rgba(40,104,178," + op + ")");
+        g.addColorStop(0.5, "rgba(120,186,224," + op + ")");
+        g.addColorStop(1, "rgba(214,150,140," + (op * 0.8) + ")");
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5 + 7 * frente;
+        ctx.globalAlpha = 0.15;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 0.8 + 1.4 * frente;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function laco(){
+      if (!rodando) return;
+      if (montagem < 1) montagem = Math.min(montagem + 0.011, 1);
+      fase += 0.0011;
+      desenhar(1 - Math.pow(1 - montagem, 3), fase);
+      requestAnimationFrame(laco);
+    }
+    function tocar(){
+      if (rodando || semMovimento.matches || document.hidden || !visivel) return;
+      rodando = true;
+      requestAnimationFrame(laco);
+    }
+    function parar(){ rodando = false; }
+
+    medir();
+    if (semMovimento.matches) { montagem = 1; desenhar(1, 0); } else { tocar(); }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) parar(); else tocar();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entradas){
+        visivel = entradas[0].isIntersecting;
+        if (visivel) tocar(); else parar();
+      }, { threshold: 0 }).observe(cv);
+    }
+
+    var espera;
+    window.addEventListener("resize", function(){
+      clearTimeout(espera);
+      espera = setTimeout(function(){ medir(); if (!rodando) desenhar(1, fase); }, 150);
+    });
+  }
+})();
+</script>
+</body>
+</html>

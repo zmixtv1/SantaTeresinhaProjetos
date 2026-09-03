@@ -70,14 +70,14 @@ a{color:inherit}
 .marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
 .marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
 .nav-links{display:none;gap:4px}
-@media (min-width:940px){.nav-links{display:flex}}
+@media (min-width:1340px){.nav-links{display:flex}}
 .nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 12px;border:1px solid transparent;transition:color .2s,border-color .2s}
 .nav-links a:hover{border-color:currentColor}
 .nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
 .progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--azul-claro);transform:scaleX(0);transform-origin:0 50%}
 .hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
 .nav.no-topo .hamb{color:rgba(233,242,250,.9)}
-@media (min-width:940px){.hamb{display:none}}
+@media (min-width:1340px){.hamb{display:none}}
 .hamb svg{width:22px;height:22px;stroke-width:1.6}
 .gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
 .gaveta[data-aberta]{display:block}
@@ -282,6 +282,12 @@ a{color:inherit}
     <div class="nav-links">
       <a href="index.html">Proposta</a>
       <a href="vantagens.html" aria-current="page">Os ganhos</a>
+      <a href="riscos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os riscos do projeto</a>
+      <a href="decisoes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Decisões e providências</a>
+      <a href="descobertas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>O que descobrimos</a>
+      <a href="riscos.html">Os riscos</a>
+      <a href="descobertas.html">Descobertas</a>
+      <a href="decisoes.html">Decisões</a> · <a href="descobertas.html">Descobertas</a>
       <a href="cadastro.html">Cadastro</a>
       <a href="configuracao.html">Configuração</a>
     </div>
@@ -654,7 +660,7 @@ a{color:inherit}
 <footer class="rodape">
   <div class="env rodape-int">
     <p>Os ganhos do projeto · Paróquia Santa Teresinha do Cruzeiro Novo</p>
-    <p><a href="index.html">Proposta</a> · <a href="cadastro.html">Cadastro</a> · <a href="configuracao.html">Configuração</a></p>
+    <p><a href="index.html">Proposta</a> · <a href="riscos.html">Riscos</a> · <a href="decisoes.html">Decisões</a> · <a href="cadastro.html">Cadastro</a> · <a href="configuracao.html">Configuração</a></p>
   </div>
 </footer>
 

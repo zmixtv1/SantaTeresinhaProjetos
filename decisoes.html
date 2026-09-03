@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que Precisamos Decidir</title>
+<meta name="description" content="As decisões e providências que dependem do pároco e da secretaria para implantar o Google Workspace na Paróquia Santa Teresinha do Cruzeiro Novo. Tudo o mais é execução voluntária.">
+<meta name="theme-color" content="#07172F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O Que Precisamos Decidir">
+<meta property="og:description" content="As decisões que dependem do pároco — e tudo o que não estamos pedindo.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+/* ==========================================================
+   PARÓQUIA SANTA TERESINHA — DECISÕES E PROVIDÊNCIAS
+   ========================================================== */
+:root{
+  --azul:#1B4B8F; --azul-esc:#12365F; --azul-noite:#07172F; --azul-fundo:#050F21;
+  --azul-claro:#8FBEE0; --azul-vidro:#BEDEF5;
+  --verde:#1F7A6B; --verde-claro:#8FCFC0;
+  --ambar:#8A5B10; --ambar-fundo:#FBF3E2; --ambar-fio:#EBDCBE;
+  --branco:#FFFFFF; --papel:#F6F7F5;
+  --fio:#D3D5D1; --fio-forte:#B4B7B3;
+  --tinta:#14171A; --tinta-2:#3B424A; --tinta-3:#6A7178;
+  --gut:clamp(20px,5vw,48px); --maxw:1200px; --nav-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.62 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--azul);color:#fff}
+img,svg,canvas{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"wdth" 112}
+h1{font-size:clamp(2.05rem,1.05rem + 4.7vw,5rem);line-height:.97;letter-spacing:-.036em;font-weight:800;overflow-wrap:break-word}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.3rem);line-height:1.06;letter-spacing:-.026em;font-weight:700}
+h3{font-size:1.0625rem;line-height:1.3;letter-spacing:-.008em;font-weight:600;font-variation-settings:"wdth" 106}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--azul)}
+.rotulo{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-3)}
+.lead{font-size:clamp(1.04rem,.96rem + .4vw,1.26rem);line-height:1.52;color:var(--tinta-2)}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.875em;background:var(--branco);border:1px solid var(--fio);padding:2px 6px;overflow-wrap:anywhere}
+
+.env{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.faixa{padding-block:clamp(52px,7vw,100px)}
+.faixa + .faixa{border-top:1px solid var(--fio)}
+.cabeca{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(30px,3.6vw,48px)}
+.cabeca .lead{max-width:60ch}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--azul);color:#fff;padding:12px 18px}
+.pular:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.heroi :focus-visible,.escuro :focus-visible{outline-color:var(--azul-vidro)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);background:rgba(246,247,245,.93);border-bottom:1px solid var(--fio);transition:background .3s,border-color .3s}
+@supports (backdrop-filter:blur(8px)){.nav{backdrop-filter:blur(12px)}}
+.nav.no-topo{background:rgba(7,23,47,.55);border-bottom-color:rgba(190,222,245,.14)}
+.nav.no-topo .marca,.nav.no-topo .nav-links a{color:rgba(233,242,250,.86)}
+.nav.no-topo .marca svg{color:var(--azul-claro)}
+.nav.no-topo .nav-links a[aria-current=page]{color:#fff;border-color:rgba(190,222,245,.5)}
+.nav-int{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);flex:none;transition:color .3s}
+.marca svg{width:19px;height:23px;flex:none;color:var(--azul);stroke-width:1.5;transition:color .3s}
+.marca b{font-family:Archivo,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:-.015em}
+.nav-links{display:none;gap:4px}
+@media (min-width:1340px){.nav-links{display:flex}}
+.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:.75rem;text-decoration:none;color:var(--tinta-2);padding:7px 11px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{border-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--azul);border-color:var(--azul)}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--azul-claro);transform:scaleX(0);transform-origin:0 50%}
+.hamb{display:grid;place-items:center;width:42px;height:42px;margin-right:-9px;background:none;border:0;color:inherit;cursor:pointer}
+.nav.no-topo .hamb{color:rgba(233,242,250,.9)}
+@media (min-width:1340px){.hamb{display:none}}
+.hamb svg{width:22px;height:22px;stroke-width:1.6}
+.gaveta{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:55;background:var(--papel);border-bottom:1px solid var(--fio);display:none;max-height:calc(100svh - var(--nav-h));overflow-y:auto;box-shadow:0 18px 40px -20px rgba(7,23,47,.4)}
+.gaveta[data-aberta]{display:block}
+.gaveta-int{padding-block:18px;display:flex;flex-direction:column;gap:16px}
+.bloco{border:1px solid var(--fio)}
+.bloco-tit{display:flex;align-items:center;gap:9px;padding:11px 16px;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--fio)}
+.bloco-tit svg{width:13px;height:13px;flex:none;stroke-width:2}
+.bloco a{display:flex;align-items:center;gap:11px;padding:14px 16px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.35;border-bottom:1px solid var(--fio)}
+.bloco a:last-child{border-bottom:0}
+.bloco a svg{width:14px;height:14px;flex:none;stroke-width:2}
+.bloco-aqui{background:var(--branco)}
+.bloco-aqui .bloco-tit{background:var(--papel);color:var(--tinta-3)}
+.bloco-aqui .bloco-tit svg,.bloco-aqui a svg{color:var(--tinta-3)}
+.bloco-aqui a{color:var(--tinta-2)}
+.bloco-fora{background:var(--azul-noite);border-color:var(--azul-noite)}
+.bloco-fora .bloco-tit{background:rgba(190,222,245,.09);color:var(--azul-claro);border-bottom-color:rgba(190,222,245,.2)}
+.bloco-fora .bloco-tit svg{color:var(--verde-claro)}
+.bloco-fora a{color:#fff;border-bottom-color:rgba(190,222,245,.16)}
+.bloco-fora a svg{color:var(--verde-claro)}
+.bloco-fora a[aria-current=page]{color:rgba(190,222,245,.45)}
+.bloco-fora a[aria-current=page] svg{color:rgba(190,222,245,.35)}
+
+/* --- herói ---------------------------------------------------- */
+.heroi{position:relative;overflow:hidden;isolation:isolate;background:var(--azul-fundo);color:#fff;min-height:min(72svh,720px);display:flex;align-items:center;padding-top:calc(var(--nav-h) + clamp(40px,5vw,64px));padding-bottom:clamp(40px,5vw,64px)}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(66% 62% at 74% 44%,rgba(27,75,143,.55),transparent 66%),
+  radial-gradient(48% 44% at 80% 64%,rgba(31,122,107,.34),transparent 70%),
+  radial-gradient(88% 70% at 2% 98%,rgba(18,54,95,.6),transparent 72%)}
+.heroi::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-2;background:linear-gradient(to top,var(--azul-fundo),transparent);pointer-events:none}
+#coluna{position:absolute;z-index:-3;pointer-events:none;right:-3%;top:50%;transform:translateY(-50%);width:min(640px,68vw);aspect-ratio:1/1.05}
+@media (max-width:899px){#coluna{right:-30%;opacity:.45}}
+.heroi .env{position:relative;z-index:1}
+.heroi .rotulo{color:var(--azul-claro)}
+.heroi h1{color:#fff;margin-top:16px;max-width:min(100%,14ch);text-shadow:0 2px 40px rgba(5,15,33,.55)}
+.heroi h1 .brilho{background:linear-gradient(96deg,#fff 10%,var(--azul-vidro) 55%,var(--verde-claro) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi .lead{color:rgba(226,238,248,.8);max-width:56ch;margin-top:20px}
+
+/* --- a decisão em uma frase ------------------------------------ */
+.resumo{margin-top:clamp(32px,4vw,44px);border:1px solid rgba(190,222,245,.26);background:rgba(7,23,47,.5);padding:clamp(24px,3vw,34px)}
+.resumo .rot{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul-claro)}
+.resumo .frase{margin-top:14px;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(1.15rem,.95rem + .9vw,1.75rem);line-height:1.24;letter-spacing:-.022em;color:#fff}
+.resumo .frase em{font-style:normal;color:var(--verde-claro)}
+.resumo p{margin-top:14px;font-size:.9375rem;color:rgba(226,238,248,.7);max-width:56ch}
+
+/* --- decisões --------------------------------------------------- */
+.decisoes{display:flex;flex-direction:column;gap:16px}
+.decisao{border:1px solid var(--fio);border-left:4px solid var(--azul);background:var(--branco)}
+.decisao-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;padding:20px clamp(18px,2.2vw,26px) 0}
+.decisao-topo .n{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--azul);flex:none}
+.decisao-topo h3{flex:1;min-width:14ch}
+.decisao-corpo{padding:14px clamp(18px,2.2vw,26px) 22px}
+.decisao-corpo p{font-size:.9375rem;color:var(--tinta-2);max-width:66ch}
+.decisao-corpo p + p{margin-top:.8em}
+.opcoes{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio);margin-top:16px}
+@media (min-width:620px){.opcoes{grid-template-columns:repeat(3,1fr)}}
+.opcoes > *{min-width:0}
+.opcao{background:var(--papel);padding:16px 18px}
+.opcao .p{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3)}
+.opcao .v{display:block;margin-top:8px;font-family:Archivo,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
+.opcao.melhor{background:rgba(31,122,107,.08)}
+.opcao.melhor .v{color:var(--verde)}
+.opcao .nota{display:block;margin-top:7px;font-size:.8125rem;color:var(--tinta-3)}
+
+/* --- listas de providências ------------------------------------- */
+.papeis{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.papeis{grid-template-columns:1fr 1fr}}
+.papeis > *{min-width:0}
+.papel{background:var(--branco);padding:clamp(24px,2.8vw,32px)}
+.papel .quem{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul)}
+.papel h3{margin-top:10px}
+.papel ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.papel li{display:flex;gap:11px;font-size:.9375rem;color:var(--tinta-2);line-height:1.5}
+.papel li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;background:var(--azul)}
+.papel.voluntario{background:var(--papel)}
+.papel.voluntario .quem{color:var(--verde)}
+.papel.voluntario li::before{background:var(--verde)}
+
+/* --- o que não muda --------------------------------------------- */
+.naos{display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:680px){.naos{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.naos{grid-template-columns:repeat(3,1fr)}}
+.naos > *{min-width:0}
+.nao{background:var(--branco);padding:22px}
+.nao b{display:block;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;color:var(--verde)}
+.nao p{margin-top:8px;font-size:.875rem;color:var(--tinta-2);line-height:1.5}
+
+/* --- cronograma -------------------------------------------------- */
+.fases{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+@media (min-width:820px){.fases{grid-template-columns:repeat(4,1fr)}}
+.fases > *{min-width:0}
+.f{background:var(--branco);padding:22px;border-top:4px solid var(--azul)}
+.f .q{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3)}
+.f b{display:block;margin-top:9px;font-family:Archivo,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
+.f p{margin-top:9px;font-size:.875rem;color:var(--tinta-2);line-height:1.5}
+.f .padre{display:inline-block;margin-top:12px;padding:3px 8px;font-family:"IBM Plex Mono",monospace;font-size:.5625rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ambar);color:#fff}
+
+/* --- perguntas ---------------------------------------------------- */
+.perguntas{display:flex;flex-direction:column;gap:1px;background:var(--fio);border:1px solid var(--fio)}
+.pergunta{background:var(--branco);padding:clamp(22px,2.6vw,30px)}
+.pergunta h3{color:var(--azul)}
+.pergunta p{margin-top:11px;font-size:.9375rem;color:var(--tinta-2);max-width:70ch}
+.pergunta p + p{margin-top:.8em}
+
+.aviso{margin:24px 0 0;padding:22px 24px;border-left:3px solid var(--ambar);background:var(--ambar-fundo);border-block:1px solid var(--ambar-fio);border-right:1px solid var(--ambar-fio)}
+.aviso h3{margin-bottom:8px;color:var(--ambar)}
+.aviso p{font-size:.9375rem;color:var(--tinta-2)}
+.aviso p + p{margin-top:.7em}
+
+.adiante{margin-top:clamp(36px,4vw,52px);display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:Archivo,sans-serif;font-weight:600;font-size:.9375rem;text-decoration:none;padding:15px 24px;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:1.7}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--azul)}
+.btn-fio{border-color:var(--fio-forte);color:var(--tinta)}
+.btn-fio:hover{border-color:var(--tinta);background:var(--branco)}
+.rodape{background:var(--tinta);color:rgba(255,255,255,.6);padding-block:32px;font-size:.8125rem}
+.rodape-int{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.rodape a{color:rgba(190,222,245,.85)}
+
+.js .rev{opacity:0;transform:translateY(20px)}
+.js .rev.vis{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.16,.7,.2,1),transform .75s cubic-bezier(.16,.7,.2,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}}
+
+@media print{
+  @page{margin:15mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;overflow:visible}
+  .nav,.gaveta,.adiante,.pular,#coluna{display:none !important}
+  .js .rev,.rev{opacity:1 !important;transform:none !important}
+  .heroi{background:#fff !important;color:#000;min-height:0;display:block;padding:0 0 10mm;border-bottom:1.5pt solid #000}
+  .heroi::before,.heroi::after{display:none}
+  .heroi h1{color:#000}
+  .heroi h1 .brilho{color:#000;-webkit-text-fill-color:#000;background:none}
+  .heroi .lead{color:#333}
+  .heroi .rotulo{color:#555 !important}
+  .resumo{background:#fff !important;border:1.5pt solid #000;padding:10pt}
+  .resumo .rot{color:#555 !important}
+  .resumo .frase,.resumo .frase em{color:#000 !important}
+  .resumo p{color:#333 !important}
+  .faixa{padding-block:9mm}
+  .decisao,.papel,.nao,.f,.pergunta,.aviso{break-inside:avoid}
+  .opcoes,.papeis,.naos,.fases,.perguntas{background:none;gap:0;border:0}
+  .opcao,.papel,.nao,.f,.pergunta{border:.5pt solid #ccc}
+  .decisao{border:.5pt solid #666;border-left:2pt solid #000}
+  .f .padre{border:.5pt solid #000;background:none !important;color:#000 !important}
+  .aviso{background:none !important;border:.5pt solid #999;border-left:2pt solid #000}
+  .aviso h3{color:#000 !important}
+  h2,h3{break-after:avoid}
+  .rodape{background:#fff;color:#000;border-top:1pt solid #000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<a class="pular" href="#decisoes">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-arco" viewBox="0 0 24 24"><path d="M4 22V10a8 8 0 0 1 16 0v12"/><path d="M12 2v20M4 22h16M4 14h16"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4.5v15m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9.5V3.5h10v6M7 18H5.2A1.2 1.2 0 0 1 4 16.8v-5.1A1.2 1.2 0 0 1 5.2 10.5h13.6a1.2 1.2 0 0 1 1.2 1.2v5.1a1.2 1.2 0 0 1-1.2 1.2H17"/><rect x="7" y="14.5" width="10" height="6" rx="1"/></symbol>
+</defs></svg>
+
+<nav class="nav no-topo" id="nav">
+  <div class="env nav-int">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arco"/></svg>
+      <b>Integração Digital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Proposta</a>
+      <a href="vantagens.html">Os ganhos</a>
+      <a href="riscos.html">Os riscos</a>
+      <a href="descobertas.html">Descobertas</a>
+      <a href="descobertas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>O que descobrimos</a>
+      <a href="decisoes.html" aria-current="page">Decisões</a>
+      <a href="cadastro.html">Cadastro</a>
+      <a href="configuracao.html">Configuração</a>
+    </div>
+    <button class="hamb" id="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu" id="icone-menu"/></svg>
+    </button>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</nav>
+<div class="gaveta" id="gaveta">
+  <div class="env gaveta-int">
+    <nav class="bloco bloco-aqui" aria-label="Seções desta página">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>
+        Nesta página
+      </p>
+      <a href="#decisoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>As quatro decisões</a>
+      <a href="#papeis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Quem faz o quê</a>
+      <a href="#nao-muda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>O que não estamos pedindo</a>
+      <a href="#quando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Quando o senhor será chamado</a>
+      <a href="#perguntas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-baixo"/></svg>Perguntas difíceis</a>
+    </nav>
+    <nav class="bloco bloco-fora" aria-label="Outras páginas do projeto">
+      <p class="bloco-tit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+        Ir para outra página
+      </p>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>01 · Proposta</a>
+      <a href="vantagens.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os ganhos da paróquia</a>
+      <a href="riscos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Os riscos do projeto</a>
+      <a href="decisoes.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>Decisões (você está aqui)</a>
+      <a href="cadastro.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>02 · Guia de cadastro</a>
+      <a href="configuracao.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>03 · Guia de configuração</a>
+    </nav>
+  </div>
+</div>
+
+<header class="heroi" id="topo">
+  <canvas id="coluna" aria-hidden="true"></canvas>
+  <div class="env">
+    <p class="rotulo rev">Para o pároco e o conselho · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <h1 class="rev" style="--d:80ms">O que precisamos <span class="brilho">decidir</span>.</h1>
+    <p class="lead rev" style="--d:170ms">As outras páginas explicam o projeto. Esta diz apenas o
+    que depende do senhor — e o que não estamos pedindo.</p>
+
+    <div class="resumo rev" style="--d:260ms">
+      <span class="rot">A decisão, em uma frase</span>
+      <p class="frase">Aprovar <em>R$ 184,00</em> para registrar o domínio da paróquia por cinco
+      anos, e autorizar o uso dos documentos da igreja para o cadastro no Google.</p>
+      <p>Não há mensalidade, contrato, equipamento a comprar nem prestador a contratar. Todo o
+      trabalho técnico é voluntário. Se o senhor preferir começar por um ano, são R$ 40,00.</p>
+    </div>
+  </div>
+</header>
+
+<!-- decisões ------------------------------------------------------ -->
+<section class="faixa" id="decisoes">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">O que depende do senhor</p>
+      <h2>Quatro decisões, e nenhuma delas é técnica</h2>
+      <p class="lead">Todas podem ser tomadas hoje, na mesma conversa. Nenhuma exige entender de
+      computador.</p>
+    </div>
+
+    <div class="decisoes rev">
+
+      <article class="decisao">
+        <div class="decisao-topo"><span class="n">01</span><h3>Aprovar o registro do domínio</h3></div>
+        <div class="decisao-corpo">
+          <p>É o endereço da paróquia na internet — o que vem depois do <code>@</code> nos
+          e-mails. É o único gasto de todo o projeto, pago ao Registro.br, o órgão oficial de
+          domínios do Brasil.</p>
+          <div class="opcoes">
+            <div class="opcao"><span class="p">1 ano</span><span class="v">R$ 40,00</span><span class="nota">Renova todo ano</span></div>
+            <div class="opcao"><span class="p">2 anos</span><span class="v">R$ 76,00</span><span class="nota">R$ 38,00 por ano</span></div>
+            <div class="opcao melhor"><span class="p">5 anos · recomendado</span><span class="v">R$ 184,00</span><span class="nota">R$ 36,80 por ano</span></div>
+          </div>
+          <p style="margin-top:16px">A recomendação dos cinco anos não é pela economia de
+          R$ 16,00. É porque <strong>domínio vencido derruba todos os e-mails da paróquia de uma
+          vez</strong>, e cada renovação anual é mais uma chance de alguém esquecer.</p>
+        </div>
+      </article>
+
+      <article class="decisao">
+        <div class="decisao-topo"><span class="n">02</span><h3>Autorizar o uso dos documentos da paróquia</h3></div>
+        <div class="decisao-corpo">
+          <p>O Google só concede o programa a instituições verificadas. Para isso a secretaria
+          precisa separar: <strong>Cartão CNPJ atualizado</strong>, <strong>Estatuto Social
+          registrado</strong>, <strong>ata da diretoria atual</strong>, comprovante de endereço e
+          documento do responsável legal.</p>
+          <p>Se a paróquia ou a mitra tiver título de utilidade pública, CEBAS ou registro como
+          OSCIP, esse documento é o mais importante de todos — veja a decisão 04.</p>
+          <p>Os documentos são enviados apenas à Goodstack, a empresa que verifica organizações
+          em nome do Google, e servem só para comprovar que somos uma instituição real e
+          regularizada.</p>
+        </div>
+      </article>
+
+      <article class="decisao">
+        <div class="decisao-topo"><span class="n">03</span><h3>Indicar dois responsáveis pelo sistema</h3></div>
+        <div class="decisao-corpo">
+          <p>O sistema precisa de <strong>dois administradores</strong>, e um deles deve ser o
+          pároco. Não é função técnica: é a chave do cofre. Quem administra pode criar contas,
+          redefinir senhas e liberar acesso às pastas.</p>
+          <p>A razão de serem dois é simples — com um só, se essa pessoa perder o celular ou se
+          afastar, <strong>a paróquia perde o controle do próprio sistema</strong> e recuperar
+          leva semanas.</p>
+          <p>O segundo pode ser a secretária ou um membro do conselho. O voluntário técnico
+          configura tudo, mas as chaves ficam com a paróquia.</p>
+        </div>
+      </article>
+
+      <article class="decisao">
+        <div class="decisao-topo"><span class="n">04</span><h3>Autorizar duas consultas antes de começar</h3></div>
+        <div class="decisao-corpo">
+          <p><strong>À cúria:</strong> saber se a Mitra Arquidiocesana de Brasília já tem conta
+          no programa do Google. Se tiver, a paróquia pode entrar como unidade dela e todo o
+          processo fica muito mais simples.</p>
+          <p><strong>À empresa que cuida do site:</strong> pedir, por ofício assinado pelo
+          senhor, a transferência da titularidade do domínio atual para o CNPJ da paróquia. Eles
+          continuam cuidando do site normalmente — muda só o nome do dono.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="aviso rev">
+      <h3>Uma ressalva honesta, antes de tudo</h3>
+      <p>As regras do Google para o Brasil listam como elegíveis entidades designadas como OSCIP,
+      CEBAS, utilidade pública ou organização social, além de associações e fundações.
+      <strong>"Organização religiosa" não aparece nomeada nessa lista.</strong></p>
+      <p>Por isso a primeira coisa a fazer é verificar a natureza jurídica no Cartão CNPJ e a
+      existência de algum desses títulos. Pode ser que a paróquia se qualifique sem dificuldade —
+      mas não é garantido, e o senhor deve saber disso antes de aprovar, e não depois.</p>
+      <p>Se não qualificar, nada do que foi planejado se perde: o domínio próprio e a organização
+      das pastas continuam valendo a pena, e existe a versão paga do sistema como alternativa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- quem faz o quê ------------------------------------------------ -->
+<section class="faixa" id="papeis">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Divisão de trabalho</p>
+      <h2>Quem faz o quê</h2>
+    </div>
+
+    <div class="papeis rev">
+      <div class="papel">
+        <span class="quem">A paróquia</span>
+        <h3>Quatro providências, uma única vez</h3>
+        <ul>
+          <li>Aprovar o valor do domínio e liberar o pagamento.</li>
+          <li>A secretaria reúne os documentos em uma pasta.</li>
+          <li>O pároco indica o segundo administrador.</li>
+          <li>O pároco assina o ofício à empresa do site.</li>
+          <li>Depois de pronto: a secretaria assume a revisão anual, cerca de 40 minutos por ano.</li>
+        </ul>
+      </div>
+      <div class="papel voluntario">
+        <span class="quem">O voluntário</span>
+        <h3>Todo o resto, sem ônus</h3>
+        <ul>
+          <li>Registro do domínio e configuração técnica completa.</li>
+          <li>Solicitação e acompanhamento do cadastro no Google.</li>
+          <li>Criação das contas, dos grupos e das pastas de acesso restrito.</li>
+          <li>Configuração da agenda de salas e do calendário litúrgico.</li>
+          <li>Treinamento da secretária e dos coordenadores.</li>
+          <li>Documentação escrita de tudo, para quem vier depois.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- o que não muda ------------------------------------------------ -->
+<section class="faixa" id="nao-muda">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Tranquilidade</p>
+      <h2>O que não estamos pedindo</h2>
+      <p class="lead">Boa parte da resistência a projetos assim vem de supor coisas que não estão
+      em jogo. Nenhuma destas está.</p>
+    </div>
+
+    <div class="naos rev">
+      <div class="nao"><b>Nenhuma mensalidade</b><p>O sistema é doado. O único pagamento é o do domínio, uma vez a cada cinco anos.</p></div>
+      <div class="nao"><b>Nenhum contrato</b><p>Não há fidelidade, multa ou compromisso de permanência com ninguém.</p></div>
+      <div class="nao"><b>Nenhum equipamento</b><p>Não é preciso comprar computador, servidor ou programa. Funciona no que já existe.</p></div>
+      <div class="nao"><b>Nenhuma demissão</b><p>A empresa que cuida do site continua cuidando. Nada muda no trabalho dela.</p></div>
+      <div class="nao"><b>Nada some hoje</b><p>Os e-mails atuais continuam funcionando. A mudança é gradual e o endereço antigo fica encaminhando por meses.</p></div>
+      <div class="nao"><b>Nenhuma dependência de mim</b><p>Tudo fica registrado no CNPJ da paróquia, documentado, e com dois responsáveis da casa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- quando ------------------------------------------------------- -->
+<section class="faixa" id="quando">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Cronograma</p>
+      <h2>Quando o senhor será chamado de novo</h2>
+      <p class="lead">Entre uma etapa e outra, não há nada a fazer da parte da paróquia.</p>
+    </div>
+
+    <ol class="fases rev">
+      <li class="f">
+        <span class="q">Semana 1</span>
+        <b>Documentos e domínio</b>
+        <p>A secretaria separa os documentos e o domínio é registrado. A partir daqui já é da
+        paróquia.</p>
+        <span class="padre">Precisa do pároco</span>
+      </li>
+      <li class="f">
+        <span class="q">Semanas 2 a 5</span>
+        <b>Verificação</b>
+        <p>A Goodstack analisa a instituição em nome do Google. Prazo informado de 2 a 14 dias
+        úteis, podendo se estender.</p>
+      </li>
+      <li class="f">
+        <span class="q">1 a 2 dias após aprovar</span>
+        <b>Configuração</b>
+        <p>Contas, grupos, pastas e agenda montados. Ao fim, o senhor recebe as chaves do
+        sistema.</p>
+        <span class="padre">Precisa do pároco</span>
+      </li>
+      <li class="f">
+        <span class="q">Depois</span>
+        <b>Treinamento e uso</b>
+        <p>Secretária e coordenadores aprendem o dia a dia. O site novo e a bolsa de anúncios
+        vêm depois, sem pressa.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- perguntas ---------------------------------------------------- -->
+<section class="faixa" id="perguntas">
+  <div class="env">
+    <div class="cabeca rev">
+      <p class="rotulo">Sem rodeios</p>
+      <h2>As perguntas difíceis, respondidas</h2>
+    </div>
+
+    <div class="perguntas rev">
+      <div class="pergunta">
+        <h3>E se o Google tirar isso depois?</h3>
+        <p>Pode acontecer, e é honesto dizer: a documentação do Google permite alterar as regras
+        ou encerrar a participação de uma organização a qualquer momento. Não é contrato, é
+        doação.</p>
+        <p>É exatamente por isso que o domínio fica no CNPJ da paróquia. Se um dia a doação
+        acabar, os endereços continuam sendo da igreja e migram para outro provedor —
+        <strong>ninguém precisa mudar de e-mail</strong>. O que se perderia seria a gratuidade,
+        não o patrimônio.</p>
+      </div>
+      <div class="pergunta">
+        <h3>E se o voluntário sair da paróquia?</h3>
+        <p>É a pergunta certa, e é o problema que este projeto existe para resolver. Por isso:
+        domínio no CNPJ da igreja, dois administradores sendo um deles o pároco, arquivos em
+        pastas da paróquia e não em contas pessoais, e tudo documentado por escrito.</p>
+        <p>Hoje, se o coordenador de uma pastoral sai, a paróquia perde os arquivos dele. Depois
+        deste projeto, não perde mais — inclusive se quem sair for eu.</p>
+      </div>
+      <div class="pergunta">
+        <h3>Os dados da igreja ficam seguros com uma empresa estrangeira?</h3>
+        <p>Ficam mais seguros do que hoje. Atualmente os documentos da paróquia estão espalhados
+        em contas pessoais de Gmail e em computadores domésticos, sem cópia e sem controle de
+        quem acessa.</p>
+        <p>No sistema novo, as pastas do Conselho e do Dízimo têm acesso restrito, com registro
+        de quem abriu o quê, e o senhor controla tudo. A responsabilidade sobre os dados dos
+        fiéis continua sendo da paróquia — o que muda é que passamos a ter como cumpri-la.</p>
+      </div>
+      <div class="pergunta">
+        <h3>Por que agora?</h3>
+        <p>Porque o endereço da paróquia na internet hoje não está no nome dela. Enquanto for
+        assim, a igreja não tem posse do próprio nome — e isso se resolve por R$ 40 por ano.</p>
+        <p>O resto do projeto vem junto porque o Google doa. Mas mesmo que não doasse, essa
+        primeira parte precisaria ser feita.</p>
+      </div>
+    </div>
+
+    <div class="adiante rev">
+      <a class="btn btn-fio" href="index.html">Ver a proposta completa</a>
+      <a class="btn btn-fio" href="riscos.html">Ver os riscos</a>
+      <button class="btn btn-tinta" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-impressora"/></svg>
+        Imprimir para levar à reunião
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <p>Decisões e providências · Paróquia Santa Teresinha do Cruzeiro Novo</p>
+    <p><a href="index.html">Proposta</a> · <a href="vantagens.html">Os ganhos</a> · <a href="riscos.html">Riscos</a> · <a href="descobertas.html">Descobertas</a> · <a href="cadastro.html">Cadastro</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var alvos = document.querySelectorAll(".rev");
+  if (semMovimento.matches || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < alvos.length; i++) alvos[i].classList.add("vis");
+  } else {
+    var obs = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("vis"); o.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    for (var j = 0; j < alvos.length; j++) obs.observe(alvos[j]);
+  }
+
+  var btn = document.getElementById("btn-menu");
+  var gaveta = document.getElementById("gaveta");
+  var iconeMenu = document.getElementById("icone-menu");
+  function fecharMenu(){
+    gaveta.removeAttribute("data-aberta");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.setAttribute("href", "#i-menu");
+  }
+  btn.addEventListener("click", function(){
+    if (gaveta.hasAttribute("data-aberta")) { fecharMenu(); return; }
+    gaveta.setAttribute("data-aberta", "");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Fechar menu");
+    iconeMenu.setAttribute("href", "#i-fechar");
+  });
+  gaveta.addEventListener("click", function(e){ if (e.target.tagName === "A") fecharMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fecharMenu(); });
+
+  var barra = document.getElementById("progresso");
+  var nav = document.getElementById("nav");
+  var heroi = document.getElementById("topo");
+  function aoRolar(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    barra.style.transform = "scaleX(" + (max > 0 ? d.scrollTop / max : 0) + ")";
+    nav.classList.toggle("no-topo", d.scrollTop < heroi.offsetHeight - 90);
+  }
+  document.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* --- as 16 colunas da Catedral de Brasília ------------------- */
+  var cv = document.getElementById("coluna");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (ctx) {
+    var COLUNAS = 16, TORCAO = 2.15, TAU = Math.PI * 2;
+    var larg = 0, alt = 0, fase = 0, montagem = 0, rodando = false, visivel = true;
+
+    function medir(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      larg = cv.clientWidth; alt = cv.clientHeight;
+      if (!larg || !alt) return;
+      cv.width = Math.round(larg * dpr);
+      cv.height = Math.round(alt * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar(p, f){
+      if (!larg || !alt) return;
+      ctx.clearRect(0, 0, larg, alt);
+      var cx = larg / 2, cy = alt / 2;
+      var r = Math.min(larg, alt) * 0.35;
+      var h = alt * 0.72, ky = 0.24;
+      var torcao = TORCAO * p;
+
+      var luz = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.1);
+      luz.addColorStop(0, "rgba(58,132,201," + (0.28 * p) + ")");
+      luz.addColorStop(0.45, "rgba(31,122,107," + (0.15 * p) + ")");
+      luz.addColorStop(1, "rgba(5,15,33,0)");
+      ctx.fillStyle = luz;
+      ctx.fillRect(0, 0, larg, alt);
+
+      for (var sg = -1; sg <= 1; sg += 2) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + sg * h / 2, r, r * ky, 0, 0, TAU);
+        ctx.strokeStyle = "rgba(190,222,245," + (0.13 * p) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < COLUNAS; i++) {
+        var a = (i / COLUNAS) * TAU + f;
+        var b = a + torcao;
+        var x1 = cx + r * Math.cos(a), y1 = cy + h / 2 + r * ky * Math.sin(a);
+        var x2 = cx + r * Math.cos(b), y2 = cy - h / 2 + r * ky * Math.sin(b);
+        var frente = ((Math.sin(a) + Math.sin(b)) / 2 + 1) / 2;
+        var op = (0.10 + 0.52 * frente) * p;
+
+        var g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, "rgba(40,104,178," + op + ")");
+        g.addColorStop(0.5, "rgba(120,186,224," + op + ")");
+        g.addColorStop(1, "rgba(143,207,192," + (op * 0.85) + ")");
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5 + 7 * frente;
+        ctx.globalAlpha = 0.15;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 0.8 + 1.4 * frente;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function laco(){
+      if (!rodando) return;
+      if (montagem < 1) montagem = Math.min(montagem + 0.011, 1);
+      fase += 0.0011;
+      desenhar(1 - Math.pow(1 - montagem, 3), fase);
+      requestAnimationFrame(laco);
+    }
+    function tocar(){
+      if (rodando || semMovimento.matches || document.hidden || !visivel) return;
+      rodando = true;
+      requestAnimationFrame(laco);
+    }
+    function parar(){ rodando = false; }
+
+    medir();
+    if (semMovimento.matches) { montagem = 1; desenhar(1, 0); } else { tocar(); }
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) parar(); else tocar();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entradas){
+        visivel = entradas[0].isIntersecting;
+        if (visivel) tocar(); else parar();
+      }, { threshold: 0 }).observe(cv);
+    }
+
+    var espera;
+    window.addEventListener("resize", function(){
+      clearTimeout(espera);
+      espera = setTimeout(function(){ medir(); if (!rodando) desenhar(1, fase); }, 150);
+    });
+  }
+})();
+</script>
+</body>
+</html>
